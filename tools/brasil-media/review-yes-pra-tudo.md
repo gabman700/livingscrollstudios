@@ -8,7 +8,7 @@ completo, com som, e ao pôster antes de marcar cada item. A ativação
 campos de assinatura vazios.
 
 ## Duolingo e outros aplicativos de idiomas
-- [ ] O nome "Duolingo" não aparece em imagem, letra, fala, legenda ou nome de arquivo do vídeo, exceto no aviso aprovado da cartela final.
+- [ ] O nome "Duolingo" não aparece em imagem, fala, legenda ou nome de arquivo do vídeo, com duas exceções: o aviso aprovado da cartela final e o verso cantado "Bora de Duolingo!" (cerca de 19,5–20,7 s, e a legenda correspondente), liberado pela assessoria jurídica do responsável.
 - [ ] Nenhuma coruja, mascote verde ou personagem que lembre o mascote do Duolingo.
 - [ ] Nenhum logotipo, ícone de aplicativo, tela de aplicativo, sequência de lições, "ofensiva"/streak, coração de vidas ou elemento de interface que lembre o Duolingo ou outro aplicativo real.
 - [ ] O verde característico do Duolingo não é usado como cor de identidade do vídeo (cenário, roupas, tipografia, tela final).
@@ -24,7 +24,7 @@ campos de assinatura vazios.
 - [ ] Música e letra originais ou licenciadas.
 - [ ] As falas em inglês e as legendas (`yes-pra-tudo.pt-BR.vtt`) foram conferidas por falante nativo, em sincronia com o áudio.
 - [ ] O vídeo termina com uma tela (ou cartela após a última cena) com o aviso aprovado, legível por pelo menos 3 segundos: "Conceito criativo não oficial e não comissionado. Não é uma campanha, produto ou anúncio do Duolingo, que não patrocina, aprova nem endossa este material."
-- [ ] Revisão jurídica concluída sobre o uso do nome Duolingo no aviso e sobre o título "YES PRA TUDO!" (busca de marca no INPI recomendada).
+- [ ] Revisão jurídica concluída sobre o uso do nome Duolingo no aviso e no verso cantado "Bora de Duolingo!", e sobre o título "YES PRA TUDO!" (busca de marca no INPI recomendada).
 - [ ] Direitos de uso confirmados para todas as ferramentas e materiais usados na produção.
 
 Revisado por:
