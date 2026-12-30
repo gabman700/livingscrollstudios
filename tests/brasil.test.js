@@ -83,7 +83,9 @@ test('no invented testimonials, office address or client endorsements', function
 test('LGPD section is marked as draft with placeholders left for the owner', function () {
   assert.match(br, /RASCUNHO PARA REVISÃO/);
   assert.match(br, /\[nome do responsável ou razão social\]/);
-  assert.match(br, /\[e-mail de privacidade\]/);
+  // the privacy contact is the address confirmed in /privacy.html, not a placeholder
+  assert.match(br, /Contato para solicitações de privacidade: <a href="mailto:gabrielogunsanya@livingscrollstudios\.com\?subject=Privacidade%20-%20LGPD"[^>]*>gabrielogunsanya@livingscrollstudios\.com<\/a>\./);
+  assert.ok(read('privacy.html').includes('mailto:gabrielogunsanya@livingscrollstudios.com'), 'address must stay the one confirmed in the English notice');
   assert.match(br, /art\. 18 da Lei Geral de Proteção de Dados/);
 });
 
@@ -225,6 +227,20 @@ test('form stays inactive and the LGPD placeholders stay marked as a draft', fun
   const csp = br.match(/Content-Security-Policy" content="([^"]+)"/)[1];
   assert.equal(csp, "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'");
   assert.equal(/web3forms|formspree|<script|gtag|googletagmanager|fbq|connect\.facebook/i.test(br), false, 'no endpoint or tracking');
-  assert.equal((br.match(/class="ph"/g) || []).length, 4, 'four LGPD placeholders still marked');
+  assert.equal((br.match(/class="ph"/g) || []).length, 3, 'three unresolved LGPD placeholders still marked (controller, retention, legal basis)');
   assert.match(br, /\[prazo a definir\]/);
+});
+
+test('privacy summary describes the inactive form accurately and points to the full notice', function () {
+  const box = br.match(/<div class="privacy-box">[\s\S]*?<\/div>/)[0];
+  assert.match(box, /<p class="draft">RASCUNHO PARA REVISÃO\./, 'draft marker kept first');
+  assert.match(box, /O formulário de orçamento desta página ainda não está ativo: ele não envia nem armazena informações, e não recebemos nada por meio dele\./);
+  assert.match(box, /Quando for ativado, coletará seu nome, e-mail, WhatsApp/);
+  assert.match(box, /Esses dados serão usados somente para responder/);
+  assert.equal(/Quando você envia o formulário|Usamos esses dados|coletamos seu nome/.test(box), false, 'no wording that implies submissions are received');
+  ['[nome do responsável ou razão social]', '[prazo a definir]', 'art. 7º da LGPD, a confirmar]'].forEach(function (ph) {
+    assert.ok(box.includes(ph), 'unresolved placeholder must stay: ' + ph);
+  });
+  assert.match(box, /<a href="\/brasil\/privacidade\.html"[^>]*>aviso de privacidade completo<\/a> \(rascunho em revisão jurídica\)/);
+  assert.equal(/em conformidade com a LGPD|está em conformidade/i.test(box), false, 'no compliance claim');
 });
