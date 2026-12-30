@@ -148,3 +148,36 @@ test('heading levels never skip (process steps are h3 under their h2)', function
   const steps = br.match(/<section id="processo">[\s\S]*?<\/section>/)[0];
   assert.equal((steps.match(/<h3>/g) || []).length, 6, 'six process steps as h3');
 });
+
+test('Open Graph and Twitter metadata are Brazilian Portuguese and match the site convention', function () {
+  const meta = function (attr, key) {
+    const m = br.match(new RegExp('<meta ' + attr + '="' + key.replace(/[.:]/g, '\\$&') + '" content="([^"]*)">'));
+    assert.ok(m, 'missing ' + key);
+    return m[1];
+  };
+  const IMG = 'https://i.ytimg.com/vi/RBP6v1-6Yxs/maxresdefault.jpg';
+  const title = br.match(/<title>([^<]*)<\/title>/)[1];
+
+  assert.equal(meta('property', 'og:type'), 'website');
+  assert.equal(meta('property', 'og:site_name'), 'Living Scroll Studios');
+  assert.equal(meta('property', 'og:title'), title);
+  assert.equal(meta('property', 'og:url'), 'https://livingscrollstudios.com/brasil/');
+  assert.equal(meta('property', 'og:locale'), 'pt_BR');
+  assert.equal(meta('property', 'og:image'), IMG);
+  assert.match(meta('property', 'og:description'), /Sua marca merece um comercial/);
+
+  assert.equal(meta('name', 'twitter:card'), 'summary_large_image');
+  assert.equal(meta('name', 'twitter:title'), meta('property', 'og:title'));
+  assert.equal(meta('name', 'twitter:description'), meta('property', 'og:description'));
+  assert.equal(meta('name', 'twitter:image'), meta('property', 'og:image'));
+
+  // same sharing image as the Nigeria and South Africa landing pages
+  ['nigeria/index.html', 'south-africa/index.html'].forEach(function (f) {
+    assert.ok(read(f).includes('<meta property="og:image" content="' + IMG + '">'), f + ' uses a different og:image');
+  });
+  // each tag appears once, and the page stays out of search until approved
+  ['og:image', 'og:locale', 'twitter:card', 'twitter:title', 'twitter:description', 'twitter:image'].forEach(function (k) {
+    assert.equal(br.split('"' + k + '"').length - 1, 1, k + ' must appear exactly once');
+  });
+  assert.match(br, /<meta name="robots" content="noindex, nofollow">/);
+});
