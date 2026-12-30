@@ -304,3 +304,19 @@ test('portfolio placeholders are compact title cards: honest, consistent, no med
   assert.match(pf, /Não são campanhas contratadas por marcas\./);
   assert.equal(/de forma divertida e cinematográfica/.test(pf), false, '"cinematográfico" describes the commercial, not how she learns');
 });
+
+test('each portfolio card states the business idea and what the concept shows, without claiming a client', function () {
+  const pf = br.match(/<section id="portfolio"[\s\S]*?<\/section>/)[0];
+  const cards = pf.match(/<article class="film">[\s\S]*?<\/article>/g);
+  assert.equal(cards.length, 2);
+  cards.forEach(function (c) {
+    assert.match(c, /<dl class="concept">\s*<div><dt>A ideia<\/dt><dd>Um conceito [^<]+<\/dd><\/div>\s*<div><dt>O que mostramos<\/dt><dd>[^<]+<\/dd><\/div>\s*<\/dl>/);
+    assert.match(c, /<p class="disclaimer">Conceito criativo não oficial e não comissionado\./, 'unofficial label kept after the description');
+  });
+  assert.match(cards[0], /marcas de lava-roupas e cuidados com roupas/);
+  assert.match(cards[0], /camisa de time vermelha deixa a camisa branca cor-de-rosa/);
+  assert.match(cards[1], /aplicativos e serviços de idiomas/);
+  assert.match(cards[1], new RegExp('<p class="disclaimer">' + DISCLAIMER.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</p>'));
+  assert.equal((pf.match(/Duolingo/g) || []).length, 1, 'Duolingo named only in the disclaimer');
+  assert.equal(/\bdetergente\b|cliente|encomendad|contratad[oa] por|parceri|Midjourney|Runway|Sora|Kling|Hailuo|MiniMax|ComfyUI|Veo\b|Suno/i.test(pf.replace('Não são campanhas contratadas por marcas.', '')), false, 'no client claim, no named AI tools');
+});
