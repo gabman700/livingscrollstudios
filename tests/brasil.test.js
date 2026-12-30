@@ -13,7 +13,7 @@ const ROOT = path.join(__dirname, '..');
 const read = function (p) { return fs.readFileSync(path.join(ROOT, p), 'utf8'); };
 const br = read('brasil/index.html');
 const NIGERIA_WA = '2347047237739';
-const DISCLAIMER = 'Conceito criativo não oficial e não comissionado. Não é uma campanha, produto ou anúncio da Duolingo, que não patrocina, aprova nem endossa este material.';
+const DISCLAIMER = 'Conceito criativo não oficial e não comissionado. Não é uma campanha, produto ou anúncio do Duolingo, que não patrocina, aprova nem endossa este material.';
 
 test('brasil page is Portuguese, indexable only after approval, and canonical to /brasil/', function () {
   assert.match(br, /<html lang="pt-BR">/);
@@ -60,7 +60,8 @@ test('form collects the requested fields', function () {
   ].forEach(function (field) {
     assert.ok(br.includes(field), 'missing field ' + field);
   });
-  assert.match(br, /Orçamento estimado <span class="opt">\(opcional\)<\/span>/);
+  assert.match(br, /Investimento previsto <span class="opt">\(opcional\)<\/span>/);
+  assert.equal(br.includes('Orçamento estimado'), false, 'budget field must not reuse the word for a quote');
 });
 
 test('no invented prices, Nigerian WhatsApp number, or video files', function () {
@@ -93,7 +94,7 @@ test('hero has no viewport-height block, keeps the headline and offer above the 
   const heroHtml = br.match(/<header class="hero"[\s\S]*?<\/header>/);
   assert.ok(heroHtml, 'hero markup missing');
   assert.ok(heroHtml[0].indexOf('<h1>') < heroHtml[0].indexOf('class="ctas"'), 'headline must come before CTAs');
-  assert.match(heroHtml[0], /Vamos transformar sua marca em uma história musical inesquecível\?/);
+  assert.match(heroHtml[0], /<a class="btn btn-gold" href="#orcamento">Solicitar orçamento<\/a>/);
 });
 
 test('hero uses no image, video or remote background, and the decorative panel is hidden from screen readers', function () {
@@ -180,4 +181,46 @@ test('Open Graph and Twitter metadata are Brazilian Portuguese and match the sit
     assert.equal(br.split('"' + k + '"').length - 1, 1, k + ' must appear exactly once');
   });
   assert.match(br, /<meta name="robots" content="noindex, nofollow">/);
+});
+
+test('approved copy corrections: Duolingo gender, year, personalised proposal, no team-size claim, honest video placeholder', function () {
+  assert.equal(br.includes('da Duolingo'), false, 'Brazilian usage is "do Duolingo"');
+  assert.match(br, /© 2027 Living Scroll Studios/);
+  assert.equal(/© 2026/.test(br), false);
+  assert.match(br, /Respondemos com uma proposta personalizada\./);
+  assert.equal(/Nossa equipe/i.test(br), false, 'no claim about team size');
+  assert.equal((br.match(/<div class="frame">Vídeo em breve<\/div>/g) || []).length, 2, 'both portfolio frames say "Vídeo em breve"');
+  assert.equal(/Vídeo em preparação para publicação/.test(br), false);
+  // the long question stays as the quote-section heading, no longer as the hero button
+  assert.match(br, /<h2>Vamos transformar sua marca em uma história musical inesquecível\?<\/h2>/);
+});
+
+test('required fields carry a visual asterisk and the form explains it', function () {
+  const form = br.match(/<form[\s\S]*?<\/form>/)[0];
+  assert.match(form, /<p class="req-note" aria-hidden="true"><span class="req">\*<\/span> obrigatório<\/p>/);
+  ['nome', 'email', 'whatsapp'].forEach(function (name) {
+    const label = form.match(new RegExp('<label>((?:(?!<\\/label>)[\\s\\S])*name="' + name + '"[^>]*>)'));
+    assert.ok(label, name + ' label missing');
+    assert.match(label[1], /<span class="req" aria-hidden="true">\*<\/span>/, name + ' needs a visual asterisk');
+    assert.match(label[1], /\srequired[\s>]/, name + ' must stay required');
+  });
+  const asterisks = (form.match(/class="req"/g) || []).length;
+  assert.equal(asterisks, 4, 'three required fields plus the note');
+});
+
+test('FAQ shows open/closed state visually while keeping native details/summary', function () {
+  assert.equal((br.match(/<details>/g) || []).length, 5);
+  assert.equal((br.match(/<summary>/g) || []).length, 5);
+  assert.match(br, /\.faq summary::after\{content:"\+";content:"\+"\/""/);
+  assert.match(br, /\.faq details\[open\] summary::after\{content:"\\2212";content:"\\2212"\/""/);
+  assert.match(br, /\.faq summary:focus-visible\{outline:2px solid/);
+  assert.equal(/outline:\s*(none|0)\b/.test(br), false, 'focus outlines must never be removed');
+});
+
+test('form stays inactive and the LGPD placeholders stay marked as a draft', function () {
+  const csp = br.match(/Content-Security-Policy" content="([^"]+)"/)[1];
+  assert.equal(csp, "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'");
+  assert.equal(/web3forms|formspree|<script|gtag|googletagmanager|fbq|connect\.facebook/i.test(br), false, 'no endpoint or tracking');
+  assert.equal((br.match(/class="ph"/g) || []).length, 4, 'four LGPD placeholders still marked');
+  assert.match(br, /\[prazo a definir\]/);
 });
