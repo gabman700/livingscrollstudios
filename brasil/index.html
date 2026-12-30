@@ -43,15 +43,13 @@ h3{font-size:1.5rem}
 .btn{display:inline-block;padding:.9rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem}
 .btn-gold{background:var(--gold);color:#1a140a}
 .btn-ghost{border:1px solid var(--line);color:var(--text)}
-.btn[aria-disabled="true"],.btn:disabled{opacity:.5;cursor:not-allowed}
 section{padding:96px 0}
 section[id]{scroll-margin-top:84px}
 
 /* grid children may shrink so long words never widen the page on mobile */
 .svc-grid>*,.film-grid>*,.steps>*,.quote-grid>*,.faq,.privacy-box{min-width:0}
-.form input,.form select,.form textarea{max-width:100%;min-width:0}
 /* long e-mail addresses must wrap so 320px phones never scroll sideways */
-a[href^="mailto:"],.form-status{overflow-wrap:anywhere}
+a[href^="mailto:"],.email-plain{overflow-wrap:anywhere}
 
 /* nav */
 nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(15,12,8,.78);backdrop-filter:blur(10px);border-bottom:1px solid rgba(58,47,30,.6)}
@@ -134,16 +132,15 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .quote{background:var(--bg2)}
 .quote-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
 @media(max-width:860px){.quote-grid{grid-template-columns:1fr}}
-.form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
-.form label{display:grid;gap:6px;font-size:.88rem;color:var(--muted)}
-.form input,.form select,.form textarea{font:inherit;color:var(--text);background:#0f0c08;border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;width:100%}
-.form textarea{min-height:110px;resize:vertical}
-.form .opt{font-size:.78rem;color:#8f8370}
-.form .req{color:var(--gold2);font-weight:600}
-.form .req-note{font-size:.8rem;color:var(--muted)}
-.form-privacy{font-size:.82rem;color:var(--muted)}
-.form-privacy a,.privacy-box a,footer a{text-decoration:underline;text-underline-offset:2px}
-.form-status{font-size:.85rem;color:var(--gold2);border:1px dashed var(--line);border-radius:10px;padding:.7rem .9rem}
+.contact-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:14px}
+.contact-panel h3{font-size:1.6rem}
+.contact-panel p,.contact-list li{color:var(--muted);font-size:.95rem}
+.contact-list{margin:0 0 .2rem 1.2rem;display:grid;gap:4px}
+.contact-btn{text-align:center;justify-self:start}
+@media(max-width:480px){.contact-btn{justify-self:stretch}}
+.contact-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.email-plain,.contact-privacy{font-size:.85rem}
+.email-plain a,.contact-privacy a,.privacy-box a,footer a{text-decoration:underline;text-underline-offset:2px;color:var(--gold2)}
 
 /* privacidade */
 .privacy-box{margin-top:2rem;border:1px dashed var(--line);border-radius:16px;padding:26px;max-width:860px}
@@ -301,40 +298,26 @@ footer a:hover{color:var(--gold2)}
     </div>
 
     <div>
-      <form class="form" aria-describedby="form-status" autocomplete="on">
-        <p class="req-note" aria-hidden="true"><span class="req">*</span> obrigatório</p>
-        <label><span>Nome <span class="req" aria-hidden="true">*</span></span> <input name="nome" type="text" required autocomplete="name"></label>
-        <label>Empresa ou marca <input name="empresa" type="text" autocomplete="organization"></label>
-        <label><span>E-mail <span class="req" aria-hidden="true">*</span></span> <input name="email" type="email" required autocomplete="email"></label>
-        <label><span>WhatsApp com código do país <span class="req" aria-hidden="true">*</span></span> <span class="opt">Ex.: +55 11 99999-9999</span> <input name="whatsapp" type="tel" required autocomplete="tel"></label>
-        <label>Tipo de produto ou serviço
-          <select name="tipo">
-            <option value="">Selecione</option>
-            <option>Beleza e cosméticos</option>
-            <option>Moda e vestuário</option>
-            <option>Alimentos e bebidas</option>
-            <option>E-commerce</option>
-            <option>Produto de consumo</option>
-            <option>Serviço ou negócio local</option>
-            <option>Agência ou marketing</option>
-            <option>Outro</option>
-          </select>
-        </label>
-        <label>Objetivo do comercial
-          <select name="objetivo">
-            <option value="">Selecione</option>
-            <option>Lançar um produto</option>
-            <option>Fortalecer a marca</option>
-            <option>Campanha para redes sociais</option>
-            <option>Ainda não sei</option>
-          </select>
-        </label>
-        <label>Investimento previsto <span class="opt">(opcional)</span> <input name="orcamento" type="text"></label>
-        <label>Briefing ou mensagem <textarea name="briefing" maxlength="1500"></textarea></label>
-        <button class="btn btn-gold" type="button" disabled>Solicitar orçamento</button>
-        <p id="form-status" class="form-status">Formulário em preparação. O envio ainda não está ativo nesta versão. Enquanto isso, escreva para gabrielogunsanya@livingscrollstudios.com.</p>
-        <p class="form-privacy">Saiba como trataremos seus dados no nosso <a href="/brasil/privacidade.html">aviso de privacidade</a> (rascunho em revisão jurídica).</p>
-      </form>
+      <div class="contact-panel" id="contato">
+        <h3>Peça seu orçamento por e-mail</h3>
+        <p>Envie um e-mail contando sobre o seu projeto. Para agilizar a proposta, inclua:</p>
+        <ul class="contact-list">
+          <li>seu nome e a empresa ou marca;</li>
+          <li>o tipo de produto ou serviço;</li>
+          <li>o objetivo do comercial;</li>
+          <li>o investimento previsto, se já tiver (opcional);</li>
+          <li>um breve briefing ou a sua ideia.</li>
+        </ul>
+        <a class="btn btn-gold contact-btn" href="mailto:gabrielogunsanya@livingscrollstudios.com?subject=Or%C3%A7amento%20-%20Comercial%20musical&amp;body=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20para%20um%20comercial%20musical.%0D%0A%0D%0ANome%3A%0D%0AEmpresa%20ou%20marca%3A%0D%0ATipo%20de%20produto%20ou%20servi%C3%A7o%3A%0D%0AObjetivo%20do%20comercial%3A%0D%0AInvestimento%20previsto%20%28opcional%29%3A%0D%0AWhatsApp%20com%20c%C3%B3digo%20do%20pa%C3%ADs%20%28opcional%29%3A%0D%0ABriefing%3A%0D%0A">Enviar e-mail</a>
+        <p class="email-plain">Se o botão não abrir o seu aplicativo de e-mail, escreva para <a href="mailto:gabrielogunsanya@livingscrollstudios.com">gabrielogunsanya@livingscrollstudios.com</a>.</p>
+        <!-- WHATSAPP PENDENTE: not rendered. Activate only after the owner provides and approves the number:
+             move the link out of the template, replace NUMERO_APROVADO with the approved number (digits only,
+             with country code) and add Meta/WhatsApp to /brasil/privacidade.html. Never use the Nigerian number. -->
+        <template id="whatsapp-pendente">
+          <a class="btn btn-ghost contact-btn" href="https://wa.me/NUMERO_APROVADO" rel="noopener">Falar no WhatsApp</a>
+        </template>
+        <p class="contact-privacy">Ao nos escrever, seus dados são tratados conforme o nosso <a href="/brasil/privacidade.html">aviso de privacidade</a> (rascunho em revisão jurídica).</p>
+      </div>
     </div>
   </div>
 </section>
@@ -345,15 +328,15 @@ footer a:hover{color:var(--gold2)}
     <h2>Seus dados, usados com cuidado.</h2>
     <div class="privacy-box">
       <p class="draft">RASCUNHO PARA REVISÃO. Este texto ainda não foi validado por profissional jurídico. Campos marcados precisam de confirmação antes da publicação.</p>
-      <p>O formulário de orçamento desta página ainda não está ativo: ele não envia nem armazena informações, e não recebemos nada por meio dele. Quando for ativado, coletará seu nome, e-mail, WhatsApp e as informações do briefing que você escolher preencher.</p>
+      <p>Esta página não tem formulário ativo e não coleta dados por formulário. O contato é feito por e-mail: quando você nos escreve, tratamos o seu endereço de e-mail e as informações que você decidir nos enviar.</p>
       <ul>
-        <li>Esses dados serão usados somente para responder ao seu pedido de orçamento e preparar uma proposta.</li>
-        <li>Responsável pelo tratamento: <span class="ph">[nome do responsável ou razão social]</span>.</li>
+        <li>Usamos esses dados para responder ao seu pedido de orçamento e preparar uma proposta; se você se tornar cliente, também para realizar o projeto e manter registros, conforme o aviso completo.</li>
+        <li>Controlador: Living Scroll Studios, estúdio sediado na Nigéria (nome empresarial e registro: <span class="ph">[a confirmar, se houver]</span>).</li>
         <li>Contato para solicitações de privacidade: <a href="mailto:gabrielogunsanya@livingscrollstudios.com?subject=Privacidade%20-%20LGPD" style="color:var(--gold2)">gabrielogunsanya@livingscrollstudios.com</a>.</li>
-        <li>Prazo de retenção: <span class="ph">[prazo a definir]</span>.</li>
-        <li>Base legal: <span class="ph">[consentimento ou procedimentos preliminares a pedido do titular, art. 7º da LGPD, a confirmar]</span>.</li>
+        <li>Prazo de retenção: contatos que não se tornam projetos, 12 meses após o último contato; registros de clientes, até 6 anos para fins contábeis <span class="ph">[prazos a confirmar para titulares no Brasil]</span>.</li>
+        <li>Base legal: <span class="ph">[a confirmar pelo jurídico]</span>; as sugestões em revisão estão no aviso completo.</li>
       </ul>
-      <p style="margin-top:.8rem">Você pode solicitar, a qualquer momento, confirmação do tratamento, acesso, correção, anonimização, eliminação ou portabilidade dos seus dados, e revogar seu consentimento, nos termos do art. 18 da Lei Geral de Proteção de Dados. Consulte também nosso <a href="/brasil/privacidade.html" style="color:var(--gold2)">aviso de privacidade completo</a> (rascunho em revisão jurídica).</p>
+      <p style="margin-top:.8rem">Nos termos do art. 18 da Lei Geral de Proteção de Dados, você pode solicitar confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade e informações sobre o compartilhamento dos seus dados. A revogação do consentimento se aplica somente quando o tratamento se basear no consentimento. Consulte também nosso <a href="/brasil/privacidade.html" style="color:var(--gold2)">aviso de privacidade completo</a> (rascunho em revisão jurídica).</p>
     </div>
   </div>
 </section>
@@ -362,7 +345,7 @@ footer a:hover{color:var(--gold2)}
 
 <footer>
   <div class="wrap">
-    <span>© 2027 Living Scroll Studios. Comerciais musicais com IA para marcas, artistas e ministérios.</span>
+    <span>© 2027 Living Scroll Studios. Comerciais musicais com IA para marcas e empresas.</span>
     <span><a href="/brasil/privacidade.html">Privacidade</a></span>
   </div>
 </footer>

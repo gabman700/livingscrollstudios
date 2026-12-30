@@ -28,7 +28,7 @@ test('brasil page carries the approved headline, CTA and both portfolio titles',
   assert.match(br, /YES PRA TUDO!/);
   // all three buttons share one label; the quote-section eyebrow keeps its own wording
   assert.match(br, /<nav>[\s\S]*?<a class="btn btn-gold" href="#orcamento"[^>]*>Solicitar orçamento<\/a>[\s\S]*?<\/nav>/);
-  assert.equal((br.match(/class="btn btn-gold"[^>]*>Solicitar orçamento</g) || []).length, 3, 'header, hero and form buttons');
+  assert.equal((br.match(/class="btn btn-gold"[^>]*>Solicitar orçamento</g) || []).length, 2, 'header and hero buttons lead to the contact panel');
   assert.equal((br.match(/>Solicitar um orçamento</g) || []).length, 1, 'only the eyebrow label keeps "um"');
   assert.match(br, /<div class="eyebrow">Solicitar um orçamento<\/div>/);
 });
@@ -48,24 +48,28 @@ test('unofficial-concept disclaimer appears exactly as approved for YES PRA TUDO
   assert.match(br, /Conceito criativo não oficial e não comissionado\./);
 });
 
-test('form is a non-submitting draft: no action, disabled submit, no query-string data', function () {
-  const form = br.match(/<form[^>]*>/);
-  assert.ok(form, 'form missing');
-  assert.equal(/\saction=/i.test(form[0]), false, 'form must have no action attribute');
-  assert.equal(/method=["']get["']/i.test(form[0]), false, 'form must not use GET (personal data in URL)');
-  assert.match(br, /<button class="btn btn-gold" type="button" disabled>Solicitar orçamento<\/button>/);
-  assert.match(br, /Formulário em preparação/);
+test('no misleading inactive form: no form, inputs or disabled buttons anywhere on the page', function () {
+  assert.equal(/<form\b|<input\b|<select\b|<textarea\b|<button\b/i.test(br), false, 'visitors must not be able to type into a form that cannot send');
+  assert.equal(/\sdisabled[\s>]|aria-disabled/.test(br), false, 'no disabled controls');
+  assert.equal(/Formulário em preparação/.test(br), false);
 });
 
-test('form collects the requested fields', function () {
-  [
-    'name="nome"', 'name="empresa"', 'name="email"', 'name="whatsapp"',
-    'name="tipo"', 'name="objetivo"', 'name="orcamento"', 'name="briefing"',
-  ].forEach(function (field) {
-    assert.ok(br.includes(field), 'missing field ' + field);
-  });
-  assert.match(br, /Investimento previsto <span class="opt">\(opcional\)<\/span>/);
-  assert.equal(br.includes('Orçamento estimado'), false, 'budget field must not reuse the word for a quote');
+test('e-mail is the visible contact route, prefilled with the quote details', function () {
+  const panel = br.match(/<div class="contact-panel" id="contato">[\s\S]*?<\/div>/)[0];
+  const btn = panel.match(/<a class="btn btn-gold contact-btn" href="(mailto:[^"]+)">Enviar e-mail<\/a>/);
+  assert.ok(btn, 'e-mail button missing');
+  const href = btn[1].replace(/&amp;/g, '&');
+  assert.ok(href.startsWith('mailto:gabrielogunsanya@livingscrollstudios.com?subject='), 'confirmed address only');
+  const body = decodeURIComponent(href.split('body=')[1]);
+  ['Nome:', 'Empresa ou marca:', 'Tipo de produto ou serviço:', 'Objetivo do comercial:', 'Investimento previsto (opcional):', 'WhatsApp com código do país (opcional):', 'Briefing:']
+    .forEach(function (f) { assert.ok(body.includes(f), 'e-mail template missing ' + f); });
+  assert.equal(decodeURIComponent(href.split('subject=')[1].split('&')[0]), 'Orçamento - Comercial musical');
+  // the plain address is shown for visitors without a mail app
+  assert.match(panel, /<p class="email-plain">[^<]*<a href="mailto:gabrielogunsanya@livingscrollstudios\.com">gabrielogunsanya@livingscrollstudios\.com<\/a>\.<\/p>/);
+  assert.equal(br.includes('Orçamento estimado'), false, 'budget wording stays "investimento previsto"');
+  // every e-mail address on the page is the confirmed one
+  const addrs = br.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi);
+  assert.deepEqual([...new Set(addrs)], ['gabrielogunsanya@livingscrollstudios.com']);
 });
 
 test('no invented prices, Nigerian WhatsApp number, or video files', function () {
@@ -82,7 +86,7 @@ test('no invented testimonials, office address or client endorsements', function
 
 test('LGPD section is marked as draft with placeholders left for the owner', function () {
   assert.match(br, /RASCUNHO PARA REVISÃO/);
-  assert.match(br, /\[nome do responsável ou razão social\]/);
+  assert.match(br, /\[a confirmar, se houver\]/);
   // the privacy contact is the address confirmed in /privacy.html, not a placeholder
   assert.match(br, /Contato para solicitações de privacidade: <a href="mailto:gabrielogunsanya@livingscrollstudios\.com\?subject=Privacidade%20-%20LGPD"[^>]*>gabrielogunsanya@livingscrollstudios\.com<\/a>\./);
   assert.ok(read('privacy.html').includes('mailto:gabrielogunsanya@livingscrollstudios.com'), 'address must stay the one confirmed in the English notice');
@@ -110,7 +114,7 @@ test('hero uses no image, video or remote background, and the decorative panel i
 });
 
 test('long e-mail addresses can wrap so the page never scrolls sideways at 320px', function () {
-  assert.match(br, /a\[href\^="mailto:"\],\.form-status\{overflow-wrap:anywhere\}/, 'mailto links and the form status must be allowed to wrap');
+  assert.match(br, /a\[href\^="mailto:"\],\.email-plain\{overflow-wrap:anywhere\}/, 'mailto links and the plain address must be allowed to wrap');
 });
 
 // Real 320px render. Runs where Playwright and a browser are installed; skipped otherwise (for example in CI).
@@ -201,17 +205,14 @@ test('approved copy corrections: Duolingo gender, year, personalised proposal, n
   assert.match(br, /<h2>Vamos transformar sua marca em uma história musical inesquecível\?<\/h2>/);
 });
 
-test('required fields carry a visual asterisk and the form explains it', function () {
-  const form = br.match(/<form[\s\S]*?<\/form>/)[0];
-  assert.match(form, /<p class="req-note" aria-hidden="true"><span class="req">\*<\/span> obrigatório<\/p>/);
-  ['nome', 'email', 'whatsapp'].forEach(function (name) {
-    const label = form.match(new RegExp('<label>((?:(?!<\\/label>)[\\s\\S])*name="' + name + '"[^>]*>)'));
-    assert.ok(label, name + ' label missing');
-    assert.match(label[1], /<span class="req" aria-hidden="true">\*<\/span>/, name + ' needs a visual asterisk');
-    assert.match(label[1], /\srequired[\s>]/, name + ' must stay required');
-  });
-  const asterisks = (form.match(/class="req"/g) || []).length;
-  assert.equal(asterisks, 4, 'three required fields plus the note');
+test('WhatsApp stays a non-rendered placeholder with no number until one is approved', function () {
+  const tpl = br.match(/<template id="whatsapp-pendente">([\s\S]*?)<\/template>/);
+  assert.ok(tpl, 'placeholder template missing');
+  assert.match(tpl[1], /href="https:\/\/wa\.me\/NUMERO_APROVADO"/);
+  const outside = br.replace(/<template[\s\S]*?<\/template>/g, '').replace(/<!--[\s\S]*?-->/g, '');
+  assert.equal(/wa\.me|api\.whatsapp|whatsapp:\/\//i.test(outside), false, 'no live WhatsApp link');
+  assert.equal(/\+?\d[\d\s().-]{7,}\d/.test(br.replace(/<style[\s\S]*?<\/style>/, '').replace(/content="[^"]*"/g, '').replace(/href="data:[^"]*"/g, '')), false, 'no phone number anywhere in the page (favicon data URL excluded)');
+  assert.equal(br.includes(NIGERIA_WA), false);
 });
 
 test('FAQ shows open/closed state visually while keeping native details/summary', function () {
@@ -223,24 +224,40 @@ test('FAQ shows open/closed state visually while keeping native details/summary'
   assert.equal(/outline:\s*(none|0)\b/.test(br), false, 'focus outlines must never be removed');
 });
 
-test('form stays inactive and the LGPD placeholders stay marked as a draft', function () {
+test('no form endpoint, tracking or cookies; LGPD placeholders stay marked as a draft', function () {
   const csp = br.match(/Content-Security-Policy" content="([^"]+)"/)[1];
   assert.equal(csp, "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'");
-  assert.equal(/web3forms|formspree|<script|gtag|googletagmanager|fbq|connect\.facebook/i.test(br), false, 'no endpoint or tracking');
-  assert.equal((br.match(/class="ph"/g) || []).length, 3, 'three unresolved LGPD placeholders still marked (controller, retention, legal basis)');
-  assert.match(br, /\[prazo a definir\]/);
+  assert.equal(/web3forms|formspree|<script|gtag|googletagmanager|fbq|connect\.facebook|consent\.js|document\.cookie|<iframe/i.test(br), false, 'no endpoint, tracking or cookies');
+  assert.equal((br.match(/class="ph"/g) || []).length, 3, 'three unresolved LGPD placeholders still marked (legal name, retention, legal basis)');
+  assert.match(br, /<meta name="robots" content="noindex, nofollow">/);
 });
 
-test('privacy summary describes the inactive form accurately and points to the full notice', function () {
+test('privacy summary matches the e-mail-only page and the full notice', function () {
   const box = br.match(/<div class="privacy-box">[\s\S]*?<\/div>/)[0];
+  const pv = read('brasil/privacidade.html');
   assert.match(box, /<p class="draft">RASCUNHO PARA REVISÃO\./, 'draft marker kept first');
-  assert.match(box, /O formulário de orçamento desta página ainda não está ativo: ele não envia nem armazena informações, e não recebemos nada por meio dele\./);
-  assert.match(box, /Quando for ativado, coletará seu nome, e-mail, WhatsApp/);
-  assert.match(box, /Esses dados serão usados somente para responder/);
-  assert.equal(/Quando você envia o formulário|Usamos esses dados|coletamos seu nome/.test(box), false, 'no wording that implies submissions are received');
-  ['[nome do responsável ou razão social]', '[prazo a definir]', 'art. 7º da LGPD, a confirmar]'].forEach(function (ph) {
-    assert.ok(box.includes(ph), 'unresolved placeholder must stay: ' + ph);
-  });
+  assert.match(box, /Esta página não tem formulário ativo e não coleta dados por formulário\. O contato é feito por e-mail/);
+  assert.equal(/Quando você envia o formulário|Quando for ativado|coletamos seu nome/.test(box), false, 'no wording about a working or upcoming form');
+  // controller: same identity as the notice, legal name still open
+  assert.match(box, /Controlador: Living Scroll Studios, estúdio sediado na Nigéria \(nome empresarial e registro: <span class="ph">\[a confirmar, se houver\]<\/span>\)/);
+  assert.match(pv, /A Living Scroll Studios é a controladora/);
+  assert.equal(/Responsável pelo tratamento|\[nome do responsável/.test(box), false);
+  // retention: same periods as the notice, still subject to confirmation
+  assert.match(box, /12 meses após o último contato; registros de clientes, até 6 anos para fins contábeis <span class="ph">\[prazos a confirmar para titulares no Brasil\]<\/span>/);
+  assert.ok(pv.includes('12 meses após o último contato') && pv.includes('até 6 anos, para fins contábeis'));
+  // legal basis open; consent withdrawal only where consent is the basis
+  assert.match(box, /Base legal: <span class="ph">\[a confirmar pelo jurídico\]<\/span>/);
+  assert.equal(/consentimento ou procedimentos/.test(box), false);
+  assert.match(box, /A revogação do consentimento se aplica somente quando o tratamento se basear no consentimento\./);
+  assert.equal(/e revogar seu consentimento/.test(box), false, 'no unconditional consent-withdrawal wording');
+  assert.match(pv, /revogação do consentimento, quando o tratamento se basear nele/);
+  assert.match(box, /<a href="mailto:gabrielogunsanya@livingscrollstudios\.com\?subject=Privacidade%20-%20LGPD"/);
   assert.match(box, /<a href="\/brasil\/privacidade\.html"[^>]*>aviso de privacidade completo<\/a> \(rascunho em revisão jurídica\)/);
   assert.equal(/em conformidade com a LGPD|está em conformidade/i.test(box), false, 'no compliance claim');
+});
+
+test('footer speaks to Brazilian commercial clients', function () {
+  const footer = br.match(/<footer>[\s\S]*?<\/footer>/)[0];
+  assert.match(footer, /Comerciais musicais com IA para marcas e empresas\./);
+  assert.equal(/ministérios|artistas/.test(footer), false);
 });

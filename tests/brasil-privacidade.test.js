@@ -82,9 +82,8 @@ test('facts reused from the English notice match it exactly in substance', funct
   assert.equal(/Web3Forms|Selar|Google Analytics,? que|Meta Platforms/.test(text.replace('(como Google Analytics)', '')), false);
 });
 
-test('notice lists the Brazil form fields as the page actually has them', function () {
-  ['name="nome"', 'name="empresa"', 'name="email"', 'name="whatsapp"', 'name="tipo"', 'name="objetivo"', 'name="orcamento"', 'name="briefing"']
-    .forEach(function (f) { assert.ok(br.includes(f), 'Brazil page field missing: ' + f); });
+test('notice describes the planned form as not available, and the page has no form', function () {
+  assert.equal(/<form\b|<input\b|<textarea\b/.test(br), false, 'page has no form while the notice calls it inactive');
   assert.match(text, /nome, e-mail e WhatsApp com código do país \(obrigatórios\)/);
   assert.match(text, /empresa ou marca, tipo de produto ou serviço, objetivo do comercial, investimento previsto e briefing ou mensagem \(opcionais\)/);
 });
@@ -117,9 +116,9 @@ test('notice is accessible: one main, one h1, no skipped heading levels, labelle
   assert.match(pv, /<nav class="toc" aria-label="Neste aviso">/);
 });
 
-test('Brazil page links to the Portuguese notice next to the form, in the privacy section and in the footer', function () {
-  const form = br.match(/<form[\s\S]*?<\/form>/)[0];
-  assert.match(form, /<p class="form-privacy">[^<]*<a href="\/brasil\/privacidade\.html">aviso de privacidade<\/a> \(rascunho em revisão jurídica\)\.<\/p>/);
+test('Brazil page links to the Portuguese notice in the contact panel, the privacy section and the footer', function () {
+  const panel = br.match(/<div class="contact-panel" id="contato">[\s\S]*?<\/div>/)[0];
+  assert.match(panel, /<p class="contact-privacy">[^<]*<a href="\/brasil\/privacidade\.html">aviso de privacidade<\/a> \(rascunho em revisão jurídica\)\.<\/p>/);
   const section = br.match(/<section id="privacidade"[\s\S]*?<\/section>/)[0];
   assert.match(section, /href="\/brasil\/privacidade\.html"/);
   assert.match(br.match(/<footer>[\s\S]*?<\/footer>/)[0], /<a href="\/brasil\/privacidade\.html">Privacidade<\/a>/);
@@ -128,10 +127,8 @@ test('Brazil page links to the Portuguese notice next to the form, in the privac
   assert.match(pv, /href="\/brasil\/"/);
 });
 
-test('form on the Brazil page is still inactive', function () {
-  const form = br.match(/<form[^>]*>/)[0];
-  assert.equal(/\saction=/.test(form), false);
-  assert.match(br, /<button class="btn btn-gold" type="button" disabled>Solicitar orçamento<\/button>/);
+test('Brazil page sends nothing anywhere: no form, no endpoint, form-action stays none', function () {
+  assert.equal(/<form\b|action=|web3forms|formspree/i.test(br), false);
   assert.match(br.match(/Content-Security-Policy" content="([^"]+)"/)[1], /form-action 'none'/);
 });
 
