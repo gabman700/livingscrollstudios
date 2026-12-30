@@ -63,7 +63,7 @@ test('homepage structured data is valid JSON and makes no unverified claims', fu
   assert.ok(block, 'JSON-LD block missing');
   const data = JSON.parse(block[1]);
   const types = data['@graph'].map(function (n) { return n['@type']; });
-  assert.deepEqual(types.sort(), ['Organization', 'Service', 'Service', 'WebSite']);
+  assert.deepEqual(types.sort(), ['Organization', 'Service', 'Service', 'Service', 'WebSite']);
   const org = data['@graph'].find(function (n) { return n['@type'] === 'Organization'; });
   assert.equal(org.email, 'gabrielogunsanya@livingscrollstudios.com');
   assert.equal(JSON.stringify(data).includes('founder'), false, 'founder is not a verified role');
@@ -79,7 +79,7 @@ test('robots.txt allows crawling and points to the sitemap; sitemap lists the pu
   ['/', '/nigeria/', '/south-africa/', '/privacy.html'].forEach(function (u) {
     assert.ok(sitemap.includes('<loc>' + SITE + u + '</loc>'), 'missing ' + u);
   });
-  assert.equal(/booking-request|uk-gospel/.test(sitemap), false);
+  assert.equal(/booking-request|brasil|thanks/.test(sitemap), false, 'checkout, unlaunched and thank-you pages stay out');
 });
 
 test('regional pages keep their strict CSP exactly and gain no scripts', function () {

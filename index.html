@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Living Scroll Studios — Cinematic AI Films & Music Videos</title>
-<meta name="description" content="Living Scroll Studios directs cinematic AI films and music videos — premium music videos for artists across Afrobeats, Amapiano, R&B and more, plus biblical storytelling for churches and ministries.">
+<meta name="description" content="Cinematic AI music videos for artists, biblical films for churches and ministries, and musical commercials for brands. Directed by Living Scroll Studios.">
 <link rel="canonical" href="https://livingscrollstudios.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Living Scroll Studios">
 <meta property="og:title" content="Living Scroll Studios — Cinematic AI Films & Music Videos">
-<meta property="og:description" content="Living Scroll Studios directs cinematic AI films and music videos — premium music videos for artists across Afrobeats, Amapiano, R&B and more, plus biblical storytelling for churches and ministries.">
+<meta property="og:description" content="Cinematic AI music videos for artists, biblical films for churches and ministries, and musical commercials for brands. Directed by Living Scroll Studios.">
 <meta property="og:image" content="https://i.ytimg.com/vi/RBP6v1-6Yxs/maxresdefault.jpg">
 <meta property="og:url" content="https://livingscrollstudios.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Living Scroll Studios — Cinematic AI Films & Music Videos">
-<meta name="twitter:description" content="Living Scroll Studios directs cinematic AI films and music videos — premium music videos for artists across Afrobeats, Amapiano, R&B and more, plus biblical storytelling for churches and ministries.">
+<meta name="twitter:description" content="Cinematic AI music videos for artists, biblical films for churches and ministries, and musical commercials for brands. Directed by Living Scroll Studios.">
 <meta name="twitter:image" content="https://i.ytimg.com/vi/RBP6v1-6Yxs/maxresdefault.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23120f0a'/><text x='32' y='42' font-family='Georgia' font-size='28' fill='%23c9a45c' text-anchor='middle'>LS</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,6 +83,13 @@ section[id],div[id]{scroll-margin-top:84px}
 .svc li{padding:.35rem 0 .35rem 1.3rem;position:relative;font-size:.95rem}
 .svc li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:.75rem;top:.5rem}
 .svc .for{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.svc-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.more-link{color:var(--gold2);font-weight:600;font-size:.92rem}
+.more-link:hover,.brand-strip a:hover{text-decoration:underline}
+.brand-strip{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;color:var(--muted)}
+.brand-strip .for{display:block;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+.brand-strip strong{color:var(--text)}
+.brand-strip a{color:var(--gold2);font-weight:600;white-space:nowrap}
 
 /* work */
 .work{background:var(--bg2)}
@@ -111,7 +118,7 @@ section[id],div[id]{scroll-margin-top:84px}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 .step{border:1px solid var(--line);border-radius:14px;padding:22px}
 .step .n{font-family:var(--serif);color:var(--gold);font-size:1.6rem}
-.step h4{font-size:1.02rem;margin:.3rem 0 .35rem}
+.step h3{font-family:var(--sans);font-weight:700;line-height:1.6;font-size:1.02rem;margin:.3rem 0 .35rem}
 .step p{color:var(--muted);font-size:.9rem}
 
 /* pricing */
@@ -176,7 +183,7 @@ footer a:hover{color:var(--gold2)}
       "name": "Living Scroll Studios",
       "url": "https://livingscrollstudios.com/",
       "email": "gabrielogunsanya@livingscrollstudios.com",
-      "description": "Living Scroll Studios directs cinematic AI films and music videos — premium music videos for artists across Afrobeats, Amapiano, R&B and more, plus biblical storytelling for churches and ministries.",
+      "description": "Cinematic AI music videos for artists, biblical films for churches and ministries, and musical commercials for brands. Directed by Living Scroll Studios.",
       "sameAs": [
         "https://www.youtube.com/@LivingScrollStudios",
         "https://www.youtube.com/@lssvisuals",
@@ -194,8 +201,10 @@ footer a:hover{color:var(--gold2)}
     },
     {
       "@type": "Service",
+      "@id": "https://livingscrollstudios.com/ai-music-videos/#service",
       "name": "AI music videos for artists",
       "serviceType": "AI music video production",
+      "url": "https://livingscrollstudios.com/ai-music-videos/",
       "description": "Cinematic AI music videos for Afrobeats, Amapiano, R&B, gospel and more.",
       "provider": {
         "@id": "https://livingscrollstudios.com/#organization"
@@ -203,9 +212,22 @@ footer a:hover{color:var(--gold2)}
     },
     {
       "@type": "Service",
+      "@id": "https://livingscrollstudios.com/biblical-films/#service",
       "name": "Cinematic biblical films for churches and ministries",
       "serviceType": "Biblical film production",
+      "url": "https://livingscrollstudios.com/biblical-films/",
       "description": "Scripture-based cinematic films for sermons, series launches, worship and online outreach. Quoted per project.",
+      "provider": {
+        "@id": "https://livingscrollstudios.com/#organization"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://livingscrollstudios.com/ai-commercials/#service",
+      "name": "AI musical commercials for brands",
+      "serviceType": "AI commercial video production",
+      "url": "https://livingscrollstudios.com/ai-commercials/",
+      "description": "Cinematic AI commercials built around an original song, with characters who sing and act. Quoted per project.",
       "provider": {
         "@id": "https://livingscrollstudios.com/#organization"
       }
@@ -257,6 +279,7 @@ footer a:hover{color:var(--gold2)}
   </div>
 </header>
 
+<main>
 <section id="services">
   <div class="wrap">
     <div class="eyebrow">What we make</div>
@@ -275,7 +298,7 @@ footer a:hover{color:var(--gold2)}
             <li>Multiple environments &amp; dance sequences</li>
             <li>Promo clips for TikTok, Reels and Shorts</li>
           </ul>
-          <a href="#pricing" class="btn btn-ghost">See music video packages</a>
+          <div class="svc-links"><a href="#pricing" class="btn btn-ghost">See music video packages</a><a href="/ai-music-videos/" class="more-link">About AI music video production →</a></div>
         </div>
       </article>
       <article class="svc">
@@ -290,10 +313,11 @@ footer a:hover{color:var(--gold2)}
             <li>Series trailers and social cut-downs</li>
             <li>Consistent characters across episodes</li>
           </ul>
-          <a href="#contact" class="btn btn-ghost">Request a ministry quote</a>
+          <div class="svc-links"><a href="#contact" class="btn btn-ghost">Request a ministry quote</a><a href="/biblical-films/" class="more-link">About biblical films for churches →</a></div>
         </div>
       </article>
     </div>
+    <p class="brand-strip"><span class="for">For brands &amp; businesses</span> We also make <strong>AI musical commercials</strong>: an original song and characters who sing and act, built around your product. <a href="/ai-commercials/">See musical commercials →</a></p>
   </div>
 </section>
 
@@ -302,10 +326,10 @@ footer a:hover{color:var(--gold2)}
     <div class="eyebrow">Selected work</div>
     <h2>Independent cinematic productions</h2>
     <p class="lead">Click any film to play it here.</p>
-    <div class="filters" role="tablist">
-      <button class="on" data-f="all">All</button>
-      <button data-f="bible">Biblical &amp; worship</button>
-      <button data-f="music">Music videos</button><button data-f="shorts">Featured Shorts</button>
+    <div class="filters" role="group" aria-label="Filter the films">
+      <button class="on" aria-pressed="true" data-f="all">All</button>
+      <button aria-pressed="false" data-f="bible">Biblical &amp; worship</button>
+      <button aria-pressed="false" data-f="music">Music videos</button><button aria-pressed="false" data-f="shorts">Featured Shorts</button>
     </div>
     <div class="grid" id="grid"></div>
     <div class="more" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-ghost" href="https://www.youtube.com/@LivingScrollStudios" target="_blank" rel="noopener">Faith films on YouTube →</a><a class="btn btn-ghost" href="https://www.youtube.com/@lssvisuals" target="_blank" rel="noopener">Music videos on YouTube →</a></div>
@@ -318,12 +342,12 @@ footer a:hover{color:var(--gold2)}
     <h2>From prompt to film</h2>
     <p class="lead">Generative AI is one part of a directed filmmaking pipeline. Every stage is shaped by creative decisions — not automation alone.</p>
     <div class="steps">
-      <div class="step"><div class="n">01</div><h4>Concept &amp; script</h4><p>The story, message and emotional tone — turned into a script and shot list.</p></div>
-      <div class="step"><div class="n">02</div><h4>Visual development</h4><p>Look, colour, world-building and character designs locked before production.</p></div>
-      <div class="step"><div class="n">03</div><h4>Character consistency</h4><p>Reference sheets and multi-reference workflows keep every face the same, shot to shot.</p></div>
-      <div class="step"><div class="n">04</div><h4>Generative production</h4><p>Image-to-video with the right model for each shot, run through controlled ComfyUI workflows.</p></div>
-      <div class="step"><div class="n">05</div><h4>Quality control</h4><p>Every shot checked for identity drift, anatomy, artifacts and continuity — and regenerated if needed.</p></div>
-      <div class="step"><div class="n">06</div><h4>Edit, sound &amp; delivery</h4><p>Pacing, sound design, voice and music, then delivery in every format you need.</p></div>
+      <div class="step"><div class="n">01</div><h3>Concept &amp; script</h3><p>The story, message and emotional tone — turned into a script and shot list.</p></div>
+      <div class="step"><div class="n">02</div><h3>Visual development</h3><p>Look, colour, world-building and character designs locked before production.</p></div>
+      <div class="step"><div class="n">03</div><h3>Character consistency</h3><p>Reference sheets and multi-reference workflows keep every face the same, shot to shot.</p></div>
+      <div class="step"><div class="n">04</div><h3>Generative production</h3><p>Image-to-video with the right model for each shot, run through controlled ComfyUI workflows.</p></div>
+      <div class="step"><div class="n">05</div><h3>Quality control</h3><p>Every shot checked for identity drift, anatomy, artifacts and continuity — and regenerated if needed.</p></div>
+      <div class="step"><div class="n">06</div><h3>Edit, sound &amp; delivery</h3><p>Pacing, sound design, voice and music, then delivery in every format you need.</p></div>
     </div>
   </div>
 </section>
@@ -422,10 +446,12 @@ footer a:hover{color:var(--gold2)}
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Living Scroll Studios. Cinematic AI storytelling for artists, brands and ministries.</span>
+    <span class="svc-foot"><a href="/ai-music-videos/">AI music videos for artists</a> · <a href="/ai-commercials/">AI musical commercials for brands</a> · <a href="/biblical-films/">Biblical films for churches</a> · <a href="/uk-gospel/">Gospel music videos (UK)</a></span>
     <span><a href="/privacy.html">Privacy</a> · <a href="#" data-cookie-settings>Cookie settings</a> · <a href="#top">Back to top ↑</a></span>
   </div>
 </footer>
@@ -457,7 +483,7 @@ function render(f){
     grid.appendChild(el);
   });
 }
-document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.f)}));
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');render(b.dataset.f)}));
 render('all');
 document.getElementById('yr').textContent=new Date().getFullYear();
 </script>

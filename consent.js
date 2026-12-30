@@ -91,7 +91,7 @@
   var css = '' +
     '#lss-cc{position:fixed;left:10px;right:10px;bottom:10px;z-index:2147483000;max-width:560px;margin:0 auto;background:#1d1810;color:#efe6d6;border:1px solid #3a2f1e;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.5);padding:12px 14px;font:13.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box}' +
     '#lss-cc h2{font:600 .98rem/1.3 Georgia,"Times New Roman",serif;color:#e3c68a;margin:0 0 .3rem}' +
-    '#lss-cc p{margin:0 0 .6rem;color:#ddd3c1}#lss-cc a{color:#e3c68a}' +
+    '#lss-cc p{margin:0 0 .6rem;color:#ddd3c1}#lss-cc a{color:#e3c68a;text-decoration:underline}' +
     '#lss-cc .lss-row{display:flex;gap:8px;flex-wrap:nowrap}' +
     '#lss-cc button{flex:1 1 0;min-width:0;min-height:44px;border-radius:999px;font:600 .85rem/1.1 inherit;font-family:inherit;cursor:pointer;padding:.6rem .5rem;border:1px solid #c9a45c;background:#c9a45c;color:#1a140a}' +
     '#lss-cc button.lss-sec{background:transparent;color:#efe6d6;border-color:#c9a45c}' +
@@ -166,6 +166,24 @@
       }
     }
   };
+
+  /* Enquiry intent: clicks on email, WhatsApp and booking links, so organic landing pages can be compared by the
+     enquiries they start. Sent only when the visitor allowed analytics and GA4 is loaded. No addresses, message
+     text or other personal data are sent: just the kind of link. */
+  function enquiryKind(a) {
+    var href = a.getAttribute('href') || '';
+    if (/^mailto:/i.test(href)) return ['contact_click', { method: 'email' }];
+    if (/^https:\/\/wa\.me\//i.test(href)) return ['contact_click', { method: 'whatsapp' }];
+    if (/^https:\/\/selar\.com\//i.test(href)) return ['booking_click', { link_type: 'deposit_checkout' }];
+    if (/^\/booking-request\/?$/.test(href)) return ['booking_click', { link_type: 'booking_page' }];
+    return null;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var kind = enquiryKind(a), c = readChoice();
+    if (kind && c && c.analytics && loaded.analytics && window.gtag) window.gtag('event', kind[0], kind[1]);
+  }, true);
 
   /* Any element with data-cookie-settings reopens the choices */
   document.addEventListener('click', function (e) {
