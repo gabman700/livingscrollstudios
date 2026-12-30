@@ -26,7 +26,11 @@ test('brasil page carries the approved headline, CTA and both portfolio titles',
   assert.match(br, /Vamos transformar sua marca em uma história musical inesquecível\?/);
   assert.match(br, /DEU ROSA!/);
   assert.match(br, /YES PRA TUDO!/);
-  assert.match(br, /Solicitar um orçamento/);
+  // all three buttons share one label; the quote-section eyebrow keeps its own wording
+  assert.match(br, /<nav>[\s\S]*?<a class="btn btn-gold" href="#orcamento"[^>]*>Solicitar orçamento<\/a>[\s\S]*?<\/nav>/);
+  assert.equal((br.match(/class="btn btn-gold"[^>]*>Solicitar orçamento</g) || []).length, 3, 'header, hero and form buttons');
+  assert.equal((br.match(/>Solicitar um orçamento</g) || []).length, 1, 'only the eyebrow label keeps "um"');
+  assert.match(br, /<div class="eyebrow">Solicitar um orçamento<\/div>/);
 });
 
 test('brasil page uses no script and sets a strict CSP with form-action none', function () {
@@ -49,7 +53,7 @@ test('form is a non-submitting draft: no action, disabled submit, no query-strin
   assert.ok(form, 'form missing');
   assert.equal(/\saction=/i.test(form[0]), false, 'form must have no action attribute');
   assert.equal(/method=["']get["']/i.test(form[0]), false, 'form must not use GET (personal data in URL)');
-  assert.match(br, /<button class="btn btn-gold" type="button" disabled>Solicitar um orçamento<\/button>/);
+  assert.match(br, /<button class="btn btn-gold" type="button" disabled>Solicitar orçamento<\/button>/);
   assert.match(br, /Formulário em preparação/);
 });
 
