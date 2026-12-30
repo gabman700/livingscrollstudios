@@ -201,16 +201,24 @@ test('activation swaps only that card\'s title card for the player, with real di
   assert.match(c, /<p class="video-meta">Vídeo de 0:31 · 9,8 MB · legendas em português<\/p>\s*<\/div>\s*<div class="body">/);
   assert.match(c, /<p class="disclaimer" id="aviso-deu-rosa">Conceito criativo não oficial e não comissionado\.<\/p>/);
   assert.equal(M.card(out, 'yes-pra-tudo'), M.card(br, 'yes-pra-tudo'), 'the other card is untouched');
-  assert.equal(out.replace(M.card(out, 'deu-rosa'), ''), br.replace(M.card(br, 'deu-rosa'), ''), 'nothing outside the card changes');
+  const noNote = function (h) { return h.replace(/\n *<p class="note">Os vídeos serão exibidos aqui[^\n]*<\/p>/, ''); };
+  assert.equal(noNote(out.replace(M.card(out, 'deu-rosa'), '')), noNote(br.replace(M.card(br, 'deu-rosa'), '')), 'nothing outside the card changes, apart from the pending-videos note');
   assert.throws(function () { M.activateHtml(out, 'deu-rosa', { width: 720, height: 1280, orientation: 'portrait', durationS: 30, size: MB }); }, /already active/);
-  const land = M.activateHtml(br, 'yes-pra-tudo', { width: 1280, height: 720, orientation: 'landscape', durationS: 75, size: 14.2 * MB });
-  const y = M.card(land, 'yes-pra-tudo');
-  assert.match(y, /frame-video--landscape">\s*<video [^>]*width="1280" height="720"/);
-  assert.match(y, /Vídeo de 1:15 · 14,2 MB/);
   const note = /<p class="note">Os vídeos serão exibidos aqui somente após a aprovação final da publicação\.<\/p>/;
-  assert.match(out, note, 'the pending-videos note stays while a title card remains');
-  const both = M.activateHtml(out, 'yes-pra-tudo', { width: 720, height: 1280, orientation: 'portrait', durationS: 30, size: MB });
-  assert.equal(note.test(both), false, 'and goes once every card shows its video');
+  let y;
+  if (!M.isActive(br, 'yes-pra-tudo')) {
+    const land = M.activateHtml(br, 'yes-pra-tudo', { width: 1280, height: 720, orientation: 'landscape', durationS: 75, size: 14.2 * MB });
+    y = M.card(land, 'yes-pra-tudo');
+    assert.match(y, /frame-video--landscape">\s*<video [^>]*width="1280" height="720"/);
+    assert.match(y, /Vídeo de 1:15 · 14,2 MB/);
+    assert.match(out, note, 'the pending-videos note stays while a title card remains');
+    const both = M.activateHtml(out, 'yes-pra-tudo', { width: 720, height: 1280, orientation: 'portrait', durationS: 30, size: MB });
+    assert.equal(note.test(both), false, 'and goes once every card shows its video');
+  } else {
+    y = M.card(br, 'yes-pra-tudo');
+    assert.match(br, note, 'the pending-videos note stays while a title card remains');
+    assert.equal(note.test(out), false, 'and goes once every card shows its video');
+  }
   assert.ok(y.includes('<p class="disclaimer" id="aviso-yes-pra-tudo">' + M.YES_DISCLAIMER + '</p>'), 'approved disclaimer unchanged beside the player');
 });
 
