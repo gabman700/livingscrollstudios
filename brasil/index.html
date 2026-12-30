@@ -132,7 +132,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .quote{background:var(--bg2)}
 .quote-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
 @media(max-width:860px){.quote-grid{grid-template-columns:1fr}}
-.contact-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:14px}
+.contact-panel{scroll-margin-top:84px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:14px}
 .contact-panel h3{font-size:1.6rem}
 .contact-panel p,.contact-list li{color:var(--muted);font-size:.95rem}
 .contact-list{margin:0 0 .2rem 1.2rem;display:grid;gap:4px}
@@ -140,7 +140,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 @media(max-width:480px){.contact-btn{justify-self:stretch}}
 .contact-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .email-plain,.contact-privacy{font-size:.85rem}
-.email-plain a,.contact-privacy a,.privacy-box a,footer a{text-decoration:underline;text-underline-offset:2px;color:var(--gold2)}
+.email-copy{display:inline-block;margin-top:.35rem;color:var(--gold2);font-weight:500;background:rgba(201,164,92,.1);border:1px dashed var(--line);border-radius:8px;padding:.2rem .5rem;-webkit-user-select:all;user-select:all;cursor:text}
+.contact-privacy a,.privacy-box a,footer a{text-decoration:underline;text-underline-offset:2px;color:var(--gold2)}
 
 /* privacidade */
 .privacy-box{margin-top:2rem;border:1px dashed var(--line);border-radius:16px;padding:26px;max-width:860px}
@@ -167,7 +168,7 @@ footer a:hover{color:var(--gold2)}
       <a href="#orcamento">Orçamento</a>
       <a href="#privacidade">Privacidade</a>
     </div>
-    <a class="btn btn-gold" href="#orcamento" style="padding:.55rem 1rem;font-size:.85rem">Solicitar orçamento</a>
+    <a class="btn btn-gold" href="#contato" style="padding:.55rem 1rem;font-size:.85rem">Solicitar orçamento</a>
   </div>
 </nav>
 
@@ -180,7 +181,7 @@ footer a:hover{color:var(--gold2)}
       <h1>Sua marca merece um comercial que as pessoas não apenas assistem — <em>elas lembram.</em></h1>
       <p class="lead">Na Living Scroll Studios, transformamos produtos e ideias em comerciais cinematográficos com IA, música original, personagens que cantam e atuam, humor, emoção e storytelling.</p>
       <div class="ctas">
-        <a class="btn btn-gold" href="#orcamento">Solicitar orçamento</a>
+        <a class="btn btn-gold" href="#contato">Solicitar orçamento</a>
         <a class="btn btn-ghost" href="#portfolio">Veja os exemplos</a>
       </div>
       <div class="proof"><span>Música original</span><span>Personagens que cantam</span><span>Formatos 9:16 e 4:5</span></div>
@@ -300,16 +301,17 @@ footer a:hover{color:var(--gold2)}
     <div>
       <div class="contact-panel" id="contato">
         <h3>Peça seu orçamento por e-mail</h3>
-        <p>Envie um e-mail contando sobre o seu projeto. Para agilizar a proposta, inclua:</p>
+        <p>Envie um e-mail contando sobre o seu projeto. O botão abaixo já abre a mensagem com um roteiro para você preencher:</p>
         <ul class="contact-list">
-          <li>seu nome e a empresa ou marca;</li>
-          <li>o tipo de produto ou serviço;</li>
-          <li>o objetivo do comercial;</li>
-          <li>o investimento previsto, se já tiver (opcional);</li>
-          <li>um breve briefing ou a sua ideia.</li>
+          <li>seu nome, a empresa ou marca e, se tiver, o site ou Instagram;</li>
+          <li>o produto ou serviço que você quer divulgar;</li>
+          <li>o objetivo do comercial e onde ele será usado;</li>
+          <li>prazo e investimento previsto, se já tiver (opcional);</li>
+          <li>a sua ideia, mesmo que simples.</li>
         </ul>
-        <a class="btn btn-gold contact-btn" href="mailto:gabrielogunsanya@livingscrollstudios.com?subject=Or%C3%A7amento%20-%20Comercial%20musical&amp;body=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20para%20um%20comercial%20musical.%0D%0A%0D%0ANome%3A%0D%0AEmpresa%20ou%20marca%3A%0D%0ATipo%20de%20produto%20ou%20servi%C3%A7o%3A%0D%0AObjetivo%20do%20comercial%3A%0D%0AInvestimento%20previsto%20%28opcional%29%3A%0D%0AWhatsApp%20com%20c%C3%B3digo%20do%20pa%C3%ADs%20%28opcional%29%3A%0D%0ABriefing%3A%0D%0A">Enviar e-mail</a>
-        <p class="email-plain">Se o botão não abrir o seu aplicativo de e-mail, escreva para <a href="mailto:gabrielogunsanya@livingscrollstudios.com">gabrielogunsanya@livingscrollstudios.com</a>.</p>
+        <p>Não precisa ter tudo definido nem entender de produção com IA: uma ideia simples já basta para começarmos a conversa.</p>
+        <a class="btn btn-gold contact-btn" href="mailto:gabrielogunsanya@livingscrollstudios.com?subject=Or%C3%A7amento%20-%20Comercial%20musical&amp;body=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20para%20um%20comercial%20musical.%0D%0A%0D%0ANome%3A%0D%0AEmpresa%20ou%20marca%3A%0D%0ASite%20ou%20Instagram%20%28opcional%29%3A%0D%0AProduto%20ou%20servi%C3%A7o%20que%20voc%C3%AA%20quer%20divulgar%3A%0D%0AObjetivo%20do%20comercial%20%28ex.%3A%20lan%C3%A7ar%20um%20produto%2C%20vender%20mais%2C%20fortalecer%20a%20marca%29%3A%0D%0AOnde%20o%20v%C3%ADdeo%20ser%C3%A1%20usado%20%28ex.%3A%20Reels%2C%20Stories%2C%20TikTok%2C%20feed%29%3A%0D%0APrazo%20desejado%20%28opcional%29%3A%0D%0AInvestimento%20previsto%20%28opcional%29%3A%0D%0AWhatsApp%20com%20c%C3%B3digo%20do%20pa%C3%ADs%20%28opcional%29%3A%0D%0A%0D%0ASua%20ideia%20%28pode%20ser%20simples%29%3A%0D%0A">Enviar e-mail</a>
+        <p class="email-plain">Se o botão não abrir o seu aplicativo de e-mail, copie o endereço e escreva pelo seu e-mail de costume: <span class="email-copy">gabrielogunsanya@<wbr>livingscrollstudios.com</span></p>
         <!-- WHATSAPP PENDENTE: not rendered. Activate only after the owner provides and approves the number:
              move the link out of the template, replace NUMERO_APROVADO with the approved number (digits only,
              with country code) and add Meta/WhatsApp to /brasil/privacidade.html. Never use the Nigerian number. -->

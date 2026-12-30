@@ -27,7 +27,7 @@ test('brasil page carries the approved headline, CTA and both portfolio titles',
   assert.match(br, /DEU ROSA!/);
   assert.match(br, /YES PRA TUDO!/);
   // all three buttons share one label; the quote-section eyebrow keeps its own wording
-  assert.match(br, /<nav>[\s\S]*?<a class="btn btn-gold" href="#orcamento"[^>]*>Solicitar orçamento<\/a>[\s\S]*?<\/nav>/);
+  assert.match(br, /<nav>[\s\S]*?<a class="btn btn-gold" href="#contato"[^>]*>Solicitar orçamento<\/a>[\s\S]*?<\/nav>/);
   assert.equal((br.match(/class="btn btn-gold"[^>]*>Solicitar orçamento</g) || []).length, 2, 'header and hero buttons lead to the contact panel');
   assert.equal((br.match(/>Solicitar um orçamento</g) || []).length, 1, 'only the eyebrow label keeps "um"');
   assert.match(br, /<div class="eyebrow">Solicitar um orçamento<\/div>/);
@@ -61,11 +61,15 @@ test('e-mail is the visible contact route, prefilled with the quote details', fu
   const href = btn[1].replace(/&amp;/g, '&');
   assert.ok(href.startsWith('mailto:gabrielogunsanya@livingscrollstudios.com?subject='), 'confirmed address only');
   const body = decodeURIComponent(href.split('body=')[1]);
-  ['Nome:', 'Empresa ou marca:', 'Tipo de produto ou serviço:', 'Objetivo do comercial:', 'Investimento previsto (opcional):', 'WhatsApp com código do país (opcional):', 'Briefing:']
+  ['Nome:', 'Empresa ou marca:', 'Site ou Instagram (opcional):', 'Produto ou serviço que você quer divulgar:', 'Objetivo do comercial (ex.:', 'Onde o vídeo será usado (ex.: Reels, Stories, TikTok, feed):', 'Prazo desejado (opcional):', 'Investimento previsto (opcional):', 'WhatsApp com código do país (opcional):', 'Sua ideia (pode ser simples):']
     .forEach(function (f) { assert.ok(body.includes(f), 'e-mail template missing ' + f); });
   assert.equal(decodeURIComponent(href.split('subject=')[1].split('&')[0]), 'Orçamento - Comercial musical');
   // the plain address is shown for visitors without a mail app
-  assert.match(panel, /<p class="email-plain">[^<]*<a href="mailto:gabrielogunsanya@livingscrollstudios\.com">gabrielogunsanya@livingscrollstudios\.com<\/a>\.<\/p>/);
+  // the fallback is plain, selectable text (a second mailto link would fail exactly when the button does)
+  const plain = panel.match(/<p class="email-plain">([\s\S]*?)<\/p>/)[1];
+  assert.equal(/<a\b/.test(plain), false, 'fallback address must not be another mailto link');
+  assert.equal(plain.match(/<span class="email-copy">([\s\S]*?)<\/span>/)[1].replace(/<wbr>/g, ''), 'gabrielogunsanya@livingscrollstudios.com');
+  assert.match(br, /\.email-copy\{[^}]*-webkit-user-select:all;user-select:all/);
   assert.equal(br.includes('Orçamento estimado'), false, 'budget wording stays "investimento previsto"');
   // every e-mail address on the page is the confirmed one
   const addrs = br.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi);
@@ -104,7 +108,7 @@ test('hero has no viewport-height block, keeps the headline and offer above the 
   const heroHtml = br.match(/<header class="hero"[\s\S]*?<\/header>/);
   assert.ok(heroHtml, 'hero markup missing');
   assert.ok(heroHtml[0].indexOf('<h1>') < heroHtml[0].indexOf('class="ctas"'), 'headline must come before CTAs');
-  assert.match(heroHtml[0], /<a class="btn btn-gold" href="#orcamento">Solicitar orçamento<\/a>/);
+  assert.match(heroHtml[0], /<a class="btn btn-gold" href="#contato">Solicitar orçamento<\/a>/);
 });
 
 test('hero uses no image, video or remote background, and the decorative panel is hidden from screen readers', function () {
@@ -260,4 +264,29 @@ test('footer speaks to Brazilian commercial clients', function () {
   const footer = br.match(/<footer>[\s\S]*?<\/footer>/)[0];
   assert.match(footer, /Comerciais musicais com IA para marcas e empresas\./);
   assert.equal(/ministérios|artistas/.test(footer), false);
+});
+
+test('quote buttons land on the contact panel, which clears the fixed header', function () {
+  assert.match(br, /<div class="contact-panel" id="contato">/);
+  assert.equal((br.match(/class="btn btn-gold"[^>]*href="#contato"[^>]*>Solicitar orçamento</g) || []).length, 2, 'header and hero buttons');
+  assert.equal(/class="btn[^"]*" href="#orcamento"/.test(br), false, 'no quote button stops at the section heading');
+  assert.match(br, /<a href="#orcamento">Orçamento<\/a>/, 'the section link in the desktop menu still goes to the section');
+  assert.match(br, /\.contact-panel\{scroll-margin-top:84px;/);
+});
+
+test('e-mail link is strictly encoded: UTF-8 accents, CRLF line breaks, no raw spaces or characters', function () {
+  const href = br.match(/class="btn btn-gold contact-btn" href="([^"]+)"/)[1].replace(/&amp;/g, '&');
+  assert.equal(/[^\x21-\x7E]/.test(href), false, 'only printable ASCII in the href');
+  assert.equal((href.match(/&/g) || []).length, 1, 'only the subject/body separator');
+  const body = href.split('body=')[1];
+  assert.equal(/%0A/.test(body.replace(/%0D%0A/g, '')), false, 'every line break is CRLF');
+  assert.ok(decodeURIComponent(body).includes('Olá! Gostaria de um orçamento para um comercial musical.'));
+});
+
+test('contact panel reassures owners who are new to AI video and matches the e-mail template', function () {
+  const panel = br.match(/<div class="contact-panel" id="contato">[\s\S]*?<\/div>/)[0];
+  assert.match(panel, /Não precisa ter tudo definido nem entender de produção com IA/);
+  assert.match(panel, /O botão abaixo já abre a mensagem com um roteiro para você preencher/);
+  assert.equal(/briefing/i.test(panel.replace(/href="[^"]*"/g, '')), false, 'no marketing jargon in the visible instructions');
+  assert.equal(/R\$|\bprazo de resposta\b|em até \d+|24 ?h/i.test(panel.replace(/href="[^"]*"/g, '')), false, 'no invented prices or response times');
 });
