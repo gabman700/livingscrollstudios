@@ -203,7 +203,7 @@ test('approved copy corrections: Duolingo gender, year, personalised proposal, n
   assert.equal(/© 2026/.test(br), false);
   assert.match(br, /Respondemos com uma proposta personalizada\./);
   assert.equal(/Nossa equipe/i.test(br), false, 'no claim about team size');
-  assert.equal((br.match(/<div class="frame">Vídeo em breve<\/div>/g) || []).length, 2, 'both portfolio frames say "Vídeo em breve"');
+  assert.equal((br.match(/<div class="frame">[^]*?<span class="soon">Vídeo em breve<\/span><\/div>/g) || []).length, 2, 'both portfolio frames say "Vídeo em breve"');
   assert.equal(/Vídeo em preparação para publicação/.test(br), false);
   // the long question stays as the quote-section heading, no longer as the hero button
   assert.match(br, /<h2>Vamos transformar sua marca em uma história musical inesquecível\?<\/h2>/);
@@ -289,4 +289,18 @@ test('contact panel reassures owners who are new to AI video and matches the e-m
   assert.match(panel, /O botão abaixo já abre a mensagem com um roteiro para você preencher/);
   assert.equal(/briefing/i.test(panel.replace(/href="[^"]*"/g, '')), false, 'no marketing jargon in the visible instructions');
   assert.equal(/R\$|\bprazo de resposta\b|em até \d+|24 ?h/i.test(panel.replace(/href="[^"]*"/g, '')), false, 'no invented prices or response times');
+});
+
+test('portfolio placeholders are compact title cards: honest, consistent, no media or play affordance', function () {
+  const pf = br.match(/<section id="portfolio"[\s\S]*?<\/section>/)[0];
+  const frames = pf.match(/<div class="frame">[\s\S]*?<\/div>/g);
+  assert.equal(frames.length, 2);
+  assert.match(frames[0], /<span class="frame-title" aria-hidden="true">DEU ROSA!<\/span><span class="soon">Vídeo em breve<\/span>/);
+  assert.match(frames[1], /<span class="frame-title" aria-hidden="true">YES PRA TUDO!<\/span><span class="soon">Vídeo em breve<\/span>/);
+  assert.equal(/<iframe|<video|<img|youtube|ytimg|▶|&#9654;|play/i.test(pf), false, 'no embeds, thumbnails or play icons until assets are approved');
+  assert.match(br, /\.film \.frame\{aspect-ratio:16\/9;max-height:300px;/, 'one compact ratio at every width');
+  assert.equal((pf.match(/<div class="tag">Conceito criativo · Comercial musical · /g) || []).length, 2, 'consistent tag structure');
+  assert.equal((pf.match(/Conceito criativo não oficial e não comissionado\./g) || []).length, 2, 'both cards keep the unofficial label');
+  assert.match(pf, /Não são campanhas contratadas por marcas\./);
+  assert.equal(/de forma divertida e cinematográfica/.test(pf), false, '"cinematográfico" describes the commercial, not how she learns');
 });

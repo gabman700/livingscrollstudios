@@ -98,8 +98,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .film-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:2.4rem}
 @media(max-width:820px){.film-grid{grid-template-columns:1fr}}
 .film{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.film .frame{aspect-ratio:9/16;max-height:520px;width:100%;background:linear-gradient(160deg,#241c12,#0a0805);display:grid;place-items:center;color:var(--muted);font-size:.9rem;text-align:center;padding:20px;border-bottom:1px solid var(--line)}
-.film .body{padding:22px 24px 26px}@media(max-width:600px){.film .frame{aspect-ratio:16/10;max-height:none}}
+.film .frame{aspect-ratio:16/9;max-height:300px;width:100%;background:radial-gradient(ellipse at 50% 40%,rgba(201,164,92,.16),transparent 65%),linear-gradient(160deg,#241c12,#0a0805);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;border-bottom:1px solid var(--line)}
+.film .frame-title{font-family:var(--serif);font-size:clamp(1.6rem,5vw,2.4rem);color:var(--text);opacity:.85;letter-spacing:.02em}
+.film .soon{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem}
+.film .body{padding:22px 24px 26px}
 
 .film .tag{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .film h3{margin:.35rem 0 .5rem}
@@ -222,9 +224,9 @@ footer a:hover{color:var(--gold2)}
 
     <div class="film-grid">
       <article class="film">
-        <div class="frame">Vídeo em breve</div>
+        <div class="frame"><span class="frame-title" aria-hidden="true">DEU ROSA!</span><span class="soon">Vídeo em breve</span></div>
         <div class="body">
-          <div class="tag">Conceito criativo · Humor</div>
+          <div class="tag">Conceito criativo · Comercial musical · Humor</div>
           <h3>DEU ROSA!</h3>
           <p>Um comercial musical com humor sobre uma camisa que, por acidente, fica rosa. Mostra como um pequeno problema do dia a dia pode virar uma história divertida.</p>
           <p class="disclaimer">Conceito criativo não oficial e não comissionado.</p>
@@ -232,11 +234,11 @@ footer a:hover{color:var(--gold2)}
       </article>
 
       <article class="film">
-        <div class="frame">Vídeo em breve</div>
+        <div class="frame"><span class="frame-title" aria-hidden="true">YES PRA TUDO!</span><span class="soon">Vídeo em breve</span></div>
         <div class="body">
-          <div class="tag">Conceito criativo · Comédia musical</div>
+          <div class="tag">Conceito criativo · Comercial musical · Comédia</div>
           <h3>YES PRA TUDO!</h3>
-          <p>Um comercial musical cômico sobre uma recepcionista de hotel que aprende inglês de forma divertida e cinematográfica.</p>
+          <p>Um comercial musical cômico e cinematográfico sobre uma recepcionista de hotel que aprende inglês de um jeito divertido.</p>
           <p class="disclaimer">Conceito criativo não oficial e não comissionado. Não é uma campanha, produto ou anúncio do Duolingo, que não patrocina, aprova nem endossa este material.</p>
         </div>
       </article>
