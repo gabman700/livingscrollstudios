@@ -42,6 +42,10 @@ h3{font-size:1.5rem}
 section{padding:96px 0}
 section[id]{scroll-margin-top:84px}
 
+/* grid children may shrink so long words never widen the page on mobile */
+.svc-grid>*,.film-grid>*,.steps>*,.quote-grid>*,.faq,.privacy-box{min-width:0}
+.form input,.form select,.form textarea{max-width:100%;min-width:0}
+
 /* nav */
 nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(15,12,8,.78);backdrop-filter:blur(10px);border-bottom:1px solid rgba(58,47,30,.6)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
