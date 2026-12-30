@@ -23,9 +23,10 @@ test('privacy notice is Portuguese, noindex, canonical to /brasil/privacidade.ht
   assert.equal(read('sitemap.xml').includes('privacidade'), false);
 });
 
-test('privacy notice uses the same strict CSP as the Brazil page and loads no script, tracking or form service', function () {
+test('privacy notice uses the same strict CSP as the Brazil page (minus media, which it has none of) and loads no script, tracking or form service', function () {
   const csp = function (h) { return h.match(/Content-Security-Policy" content="([^"]+)"/)[1]; };
-  assert.equal(csp(pv), csp(br));
+  assert.equal(csp(pv), csp(br).replace(" media-src 'self';", ''));
+  assert.equal(/media-src/.test(csp(pv)), false);
   assert.match(csp(pv), /form-action 'none'/);
   assert.equal(/<script|\son[a-z]+=/i.test(pv), false, 'no script or inline handlers');
   assert.equal(/web3forms|formspree|gtag|googletagmanager|fbq|connect\.facebook|consent\.js|<form|<iframe/i.test(pv), false);

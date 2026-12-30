@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <style>
 :root{
   --bg:#0f0c08; --bg2:#17130d; --card:#1d1810; --line:#3a2f1e;
@@ -102,6 +102,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .film .frame-title{font-family:var(--serif);font-size:clamp(1.6rem,5vw,2.4rem);color:var(--text);opacity:.85;letter-spacing:.02em}
 .film .soon{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem}
 .film .body{padding:22px 24px 26px}
+.film .frame-video{aspect-ratio:auto;max-height:none;padding:20px;gap:10px}
+.frame-video video{display:block;height:auto;background:#000;border-radius:10px;object-fit:contain}
+.frame-video--portrait video{width:min(100%,320px);aspect-ratio:9/16}
+.frame-video--landscape{padding:0}
+.frame-video--landscape video{width:100%;aspect-ratio:16/9;border-radius:0}
+.frame-video--landscape .video-meta{padding:0 16px 12px}
+.frame-video video:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.video-meta{font-size:.75rem;color:var(--muted);letter-spacing:.02em}
 
 .film .tag{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .film h3{margin:.35rem 0 .5rem}
@@ -226,8 +234,17 @@ footer a:hover{color:var(--gold2)}
     <p class="lead">Os dois trabalhos abaixo são conceitos criativos não comissionados, produzidos para demonstrar nossa capacidade de criação. Não são campanhas contratadas por marcas.</p>
 
     <div class="film-grid">
-      <article class="film">
+      <article class="film" data-video="deu-rosa">
         <div class="frame"><span class="frame-title" aria-hidden="true">DEU ROSA!</span><span class="soon">Vídeo em breve</span></div>
+        <template id="video-deu-rosa">
+          <div class="frame frame-video frame-video--portrait">
+            <video controls preload="none" playsinline width="720" height="1280" poster="/brasil/media/deu-rosa-poster.jpg" aria-label="DEU ROSA!: vídeo do conceito criativo, com legendas em português" aria-describedby="aviso-deu-rosa">
+              <source src="/brasil/media/deu-rosa.mp4" type="video/mp4">
+              <track kind="captions" srclang="pt-BR" label="Português (Brasil)" src="/brasil/media/deu-rosa.pt-BR.vtt" default>
+              <p class="video-fallback">Seu navegador não reproduz este vídeo. <a href="/brasil/media/deu-rosa.mp4" type="video/mp4" download>Baixar o vídeo (MP4)</a>.</p>
+            </video>
+          </div>
+        </template>
         <div class="body">
           <div class="tag">Conceito criativo · Comercial musical · Humor</div>
           <h3>DEU ROSA!</h3>
@@ -235,12 +252,21 @@ footer a:hover{color:var(--gold2)}
             <div><dt>A ideia</dt><dd>Um conceito para marcas de lava-roupas e cuidados com roupas, que mostra com humor o risco de misturar cores na lavagem.</dd></div>
             <div><dt>O que mostramos</dt><dd>Uma camisa de time vermelha deixa a camisa branca cor-de-rosa na máquina, e um pequeno desastre doméstico vira uma comédia musical memorável.</dd></div>
           </dl>
-          <p class="disclaimer">Conceito criativo não oficial e não comissionado.</p>
+          <p class="disclaimer" id="aviso-deu-rosa">Conceito criativo não oficial e não comissionado.</p>
         </div>
       </article>
 
-      <article class="film">
+      <article class="film" data-video="yes-pra-tudo">
         <div class="frame"><span class="frame-title" aria-hidden="true">YES PRA TUDO!</span><span class="soon">Vídeo em breve</span></div>
+        <template id="video-yes-pra-tudo">
+          <div class="frame frame-video frame-video--portrait">
+            <video controls preload="none" playsinline width="720" height="1280" poster="/brasil/media/yes-pra-tudo-poster.jpg" aria-label="YES PRA TUDO!: vídeo do conceito criativo, com legendas em português" aria-describedby="aviso-yes-pra-tudo">
+              <source src="/brasil/media/yes-pra-tudo.mp4" type="video/mp4">
+              <track kind="captions" srclang="pt-BR" label="Português (Brasil)" src="/brasil/media/yes-pra-tudo.pt-BR.vtt" default>
+              <p class="video-fallback">Seu navegador não reproduz este vídeo. <a href="/brasil/media/yes-pra-tudo.mp4" type="video/mp4" download>Baixar o vídeo (MP4)</a>.</p>
+            </video>
+          </div>
+        </template>
         <div class="body">
           <div class="tag">Conceito criativo · Comercial musical · Comédia</div>
           <h3>YES PRA TUDO!</h3>
@@ -248,7 +274,7 @@ footer a:hover{color:var(--gold2)}
             <div><dt>A ideia</dt><dd>Um conceito de comédia musical para aplicativos e serviços de idiomas, inspirado nos desafios de comunicação do dia a dia.</dd></div>
             <div><dt>O que mostramos</dt><dd>Uma recepcionista de hotel se mete em mal-entendidos engraçados por causa do inglês e descobre que aprender o idioma a deixa muito mais confiante para se comunicar.</dd></div>
           </dl>
-          <p class="disclaimer">Conceito criativo não oficial e não comissionado. Não é uma campanha, produto ou anúncio do Duolingo, que não patrocina, aprova nem endossa este material.</p>
+          <p class="disclaimer" id="aviso-yes-pra-tudo">Conceito criativo não oficial e não comissionado. Não é uma campanha, produto ou anúncio do Duolingo, que não patrocina, aprova nem endossa este material.</p>
         </div>
       </article>
     </div>

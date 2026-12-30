@@ -80,7 +80,11 @@ test('no invented prices, Nigerian WhatsApp number, or video files', function ()
   assert.equal(/R\$\s?\d/.test(br), false, 'BRL prices must not be invented');
   assert.match(br, /Orçamento sob consulta|sob consulta/);
   assert.equal(br.includes(NIGERIA_WA), false, 'Nigerian WhatsApp number must not appear on the Brazil page');
-  assert.equal(/\.mp4|\.webm|<video|<iframe/i.test(br), false, 'no video paths or embeds until assets are approved');
+  const media = require('../tools/brasil-media/media.js');
+  let rendered = br.replace(/<template[\s\S]*?<\/template>/g, '');
+  ['deu-rosa', 'yes-pra-tudo'].forEach(function (id) { if (media.isActive(br, id)) rendered = rendered.replace(media.card(rendered, id), ''); });
+  assert.equal(/\.mp4|\.webm|<video|<iframe/i.test(rendered), false, 'no video paths or embeds outside an activated card');
+  assert.equal(/<iframe|\.webm|https?:\/\/[^"]*\.mp4/i.test(br), false, 'never an embed or an external video URL');
 });
 
 test('no invented testimonials, office address or client endorsements', function () {
@@ -203,7 +207,9 @@ test('approved copy corrections: Duolingo gender, year, personalised proposal, n
   assert.equal(/© 2026/.test(br), false);
   assert.match(br, /Respondemos com uma proposta personalizada\./);
   assert.equal(/Nossa equipe/i.test(br), false, 'no claim about team size');
-  assert.equal((br.match(/<div class="frame">[^]*?<span class="soon">Vídeo em breve<\/span><\/div>/g) || []).length, 2, 'both portfolio frames say "Vídeo em breve"');
+  const media = require('../tools/brasil-media/media.js');
+  const inactive = ['deu-rosa', 'yes-pra-tudo'].filter(function (id) { return !media.isActive(br, id); }).length;
+  assert.equal((br.match(/<div class="frame">[^]*?<span class="soon">Vídeo em breve<\/span><\/div>/g) || []).length, inactive, 'every card without an approved video says "Vídeo em breve"');
   assert.equal(/Vídeo em preparação para publicação/.test(br), false);
   // the long question stays as the quote-section heading, no longer as the hero button
   assert.match(br, /<h2>Vamos transformar sua marca em uma história musical inesquecível\?<\/h2>/);
@@ -230,7 +236,7 @@ test('FAQ shows open/closed state visually while keeping native details/summary'
 
 test('no form endpoint, tracking or cookies; LGPD placeholders stay marked as a draft', function () {
   const csp = br.match(/Content-Security-Policy" content="([^"]+)"/)[1];
-  assert.equal(csp, "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'");
+  assert.equal(csp, "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'", 'media-src self is the only addition, for the self-hosted portfolio videos');
   assert.equal(/web3forms|formspree|<script|gtag|googletagmanager|fbq|connect\.facebook|consent\.js|document\.cookie|<iframe/i.test(br), false, 'no endpoint, tracking or cookies');
   assert.equal((br.match(/class="ph"/g) || []).length, 3, 'three unresolved LGPD placeholders still marked (legal name, retention, legal basis)');
   assert.match(br, /<meta name="robots" content="noindex, nofollow">/);
@@ -293,11 +299,14 @@ test('contact panel reassures owners who are new to AI video and matches the e-m
 
 test('portfolio placeholders are compact title cards: honest, consistent, no media or play affordance', function () {
   const pf = br.match(/<section id="portfolio"[\s\S]*?<\/section>/)[0];
-  const frames = pf.match(/<div class="frame">[\s\S]*?<\/div>/g);
-  assert.equal(frames.length, 2);
-  assert.match(frames[0], /<span class="frame-title" aria-hidden="true">DEU ROSA!<\/span><span class="soon">Vídeo em breve<\/span>/);
-  assert.match(frames[1], /<span class="frame-title" aria-hidden="true">YES PRA TUDO!<\/span><span class="soon">Vídeo em breve<\/span>/);
-  assert.equal(/<iframe|<video|<img|youtube|ytimg|▶|&#9654;|play/i.test(pf), false, 'no embeds, thumbnails or play icons until assets are approved');
+  const media = require('../tools/brasil-media/media.js');
+  [['deu-rosa', 'DEU ROSA!'], ['yes-pra-tudo', 'YES PRA TUDO!']].forEach(function (p) {
+    if (media.isActive(br, p[0])) return; // an active card is checked by brasil-media.test.js
+    assert.match(media.card(br, p[0]), new RegExp('<div class="frame"><span class="frame-title" aria-hidden="true">' + p[1] + '<\\/span><span class="soon">Vídeo em breve<\\/span><\\/div>'));
+  });
+  const rendered = pf.replace(/<template[\s\S]*?<\/template>/g, '');
+  assert.equal(/<iframe|<img|youtube|ytimg|vimeo|▶|&#9654;/i.test(pf), false, 'no embeds, thumbnails or play icons');
+  assert.equal(/<video/.test(rendered), media.isActive(br, 'deu-rosa') || media.isActive(br, 'yes-pra-tudo'), 'a player renders only for an activated card');
   assert.match(br, /\.film \.frame\{aspect-ratio:16\/9;max-height:300px;/, 'one compact ratio at every width');
   assert.equal((pf.match(/<div class="tag">Conceito criativo · Comercial musical · /g) || []).length, 2, 'consistent tag structure');
   assert.equal((pf.match(/Conceito criativo não oficial e não comissionado\./g) || []).length, 2, 'both cards keep the unofficial label');
@@ -307,16 +316,16 @@ test('portfolio placeholders are compact title cards: honest, consistent, no med
 
 test('each portfolio card states the business idea and what the concept shows, without claiming a client', function () {
   const pf = br.match(/<section id="portfolio"[\s\S]*?<\/section>/)[0];
-  const cards = pf.match(/<article class="film">[\s\S]*?<\/article>/g);
+  const cards = pf.match(/<article class="film"[^>]*>[\s\S]*?<\/article>/g);
   assert.equal(cards.length, 2);
   cards.forEach(function (c) {
     assert.match(c, /<dl class="concept">\s*<div><dt>A ideia<\/dt><dd>Um conceito [^<]+<\/dd><\/div>\s*<div><dt>O que mostramos<\/dt><dd>[^<]+<\/dd><\/div>\s*<\/dl>/);
-    assert.match(c, /<p class="disclaimer">Conceito criativo não oficial e não comissionado\./, 'unofficial label kept after the description');
+    assert.match(c, /<p class="disclaimer" id="aviso-[a-z-]+">Conceito criativo não oficial e não comissionado\./, 'unofficial label kept after the description');
   });
   assert.match(cards[0], /marcas de lava-roupas e cuidados com roupas/);
   assert.match(cards[0], /camisa de time vermelha deixa a camisa branca cor-de-rosa/);
   assert.match(cards[1], /aplicativos e serviços de idiomas/);
-  assert.match(cards[1], new RegExp('<p class="disclaimer">' + DISCLAIMER.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</p>'));
+  assert.match(cards[1], new RegExp('<p class="disclaimer" id="aviso-yes-pra-tudo">' + DISCLAIMER.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</p>'));
   assert.equal((pf.match(/Duolingo/g) || []).length, 1, 'Duolingo named only in the disclaimer');
   assert.equal(/\bdetergente\b|cliente|encomendad|contratad[oa] por|parceri|Midjourney|Runway|Sora|Kling|Hailuo|MiniMax|ComfyUI|Veo\b|Suno/i.test(pf.replace('Não são campanhas contratadas por marcas.', '')), false, 'no client claim, no named AI tools');
 });
