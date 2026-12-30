@@ -85,3 +85,19 @@ test('LGPD section is marked as draft with placeholders left for the owner', fun
 test('brasil page is not added to the sitemap yet', function () {
   assert.equal(read('sitemap.xml').includes('/brasil/'), false);
 });
+
+test('hero has no viewport-height block, keeps the headline and offer above the fold', function () {
+  const hero = br.match(/\.hero\{([^}]*)\}/);
+  assert.ok(hero, 'hero rule missing');
+  assert.equal(/min-height:\s*\d+vh/.test(hero[1]), false, 'hero must not force a full-viewport height');
+  const heroHtml = br.match(/<header class="hero"[\s\S]*?<\/header>/);
+  assert.ok(heroHtml, 'hero markup missing');
+  assert.ok(heroHtml[0].indexOf('<h1>') < heroHtml[0].indexOf('class="ctas"'), 'headline must come before CTAs');
+  assert.match(heroHtml[0], /Vamos transformar sua marca em uma história musical inesquecível\?/);
+});
+
+test('hero uses no image, video or remote background, and the decorative panel is hidden from screen readers', function () {
+  const heroHtml = br.match(/<header class="hero"[\s\S]*?<\/header>/)[0];
+  assert.equal(/url\(|<img|<video|https?:\/\//i.test(heroHtml), false, 'hero must not reference assets');
+  assert.match(heroHtml, /<aside class="hero-panel" aria-hidden="true">/);
+});

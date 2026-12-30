@@ -56,11 +56,29 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 @media(max-width:1023px){.navlinks{display:none}}
 
 /* hero */
-.hero{min-height:90vh;display:flex;align-items:flex-end;padding:120px 0 80px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 20%,rgba(201,164,92,.18),transparent 60%),var(--bg)}
-.hero h1{font-size:clamp(2.8rem,7.5vw,5.6rem);margin:.6rem 0 1rem;max-width:900px}
+.hero{position:relative;overflow:hidden;padding:124px 0 72px;background:radial-gradient(ellipse at 78% 30%,rgba(201,164,92,.16),transparent 55%),linear-gradient(180deg,#120e09 0%,var(--bg) 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,transparent,var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;position:relative;z-index:1}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:36px}}
+.hero-copy{min-width:0}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.9rem);margin:.6rem 0 1.1rem}
 .hero h1 em{color:var(--gold2);font-style:italic}
-.hero .lead{color:#e1d6c1;font-size:1.15rem}
+.hero .lead{color:#e1d6c1;font-size:1.12rem;max-width:560px}
 .hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:2rem}
+.hero .proof{display:flex;gap:26px;flex-wrap:wrap;margin-top:2.2rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero .proof span::before{content:"✦";color:var(--gold);margin-right:.5rem}
+/* cinematic panel: CSS only, no image or video asset */
+.hero-panel{position:relative;aspect-ratio:9/16;max-height:600px;width:100%;max-width:380px;justify-self:end;border-radius:22px;border:1px solid rgba(201,164,92,.45);background:linear-gradient(170deg,#2a2016 0%,#120e09 55%,#0a0805 100%);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.hero-panel::before{content:"";position:absolute;inset:14px;border:1px solid rgba(201,164,92,.22);border-radius:14px;pointer-events:none}
+.hero-panel .glow{position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-70px;background:radial-gradient(circle,rgba(227,198,138,.35),transparent 70%)}
+.hero-panel .mark{font-family:var(--serif);font-size:3.4rem;color:var(--gold2);line-height:1;position:relative}
+.hero-panel .mark span{color:var(--gold)}
+.hero-panel .notes{position:relative;font-family:var(--serif);font-size:1.5rem;line-height:1.25;color:var(--text)}
+.hero-panel .notes em{color:var(--gold2)}
+.hero-panel .bar{position:relative;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1rem 0}
+.hero-panel .tags{position:relative;display:flex;flex-wrap:wrap;gap:8px}
+.hero-panel .tags span{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem;color:var(--muted)}
+@media(max-width:900px){.hero-panel{justify-self:start;max-width:300px;aspect-ratio:16/10;max-height:none}}
 
 /* serviço */
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:2.4rem}
@@ -140,13 +158,25 @@ footer a:hover{color:var(--gold2)}
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="eyebrow">Comerciais musicais com IA · Para marcas e produtos</div>
-    <h1>Sua marca merece um comercial que as pessoas não apenas assistem — <em>elas lembram.</em></h1>
-    <p class="lead">Na Living Scroll Studios, transformamos produtos e ideias em comerciais cinematográficos com IA, música original, personagens que cantam e atuam, humor, emoção e storytelling.</p>
-    <div class="ctas">
-      <a class="btn btn-gold" href="#orcamento">Vamos transformar sua marca em uma história musical inesquecível?</a>
-      <a class="btn btn-ghost" href="#portfolio">Veja os exemplos</a>
+    <div class="hero-copy">
+      <div class="eyebrow">Comerciais musicais com IA · Para marcas e produtos</div>
+      <h1>Sua marca merece um comercial que as pessoas não apenas assistem — <em>elas lembram.</em></h1>
+      <p class="lead">Na Living Scroll Studios, transformamos produtos e ideias em comerciais cinematográficos com IA, música original, personagens que cantam e atuam, humor, emoção e storytelling.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#orcamento">Vamos transformar sua marca em uma história musical inesquecível?</a>
+        <a class="btn btn-ghost" href="#portfolio">Veja os exemplos</a>
+      </div>
+      <div class="proof"><span>Música original</span><span>Personagens que cantam</span><span>Formatos 9:16 e 4:5</span></div>
     </div>
+    <aside class="hero-panel" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="mark">LS<span>.</span></div>
+      <div>
+        <div class="notes">Um produto. Uma canção.<br><em>Uma história que fica.</em></div>
+        <div class="bar"></div>
+        <div class="tags"><span>Música</span><span>Humor</span><span>Emoção</span><span>Cinema com IA</span></div>
+      </div>
+    </aside>
   </div>
 </header>
 
