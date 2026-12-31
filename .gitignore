@@ -1,0 +1,4 @@
+# Search Console exports, reports and the enquiry log hold business data: never commit them (public repository).
+gsc-exports/
+seo-reports/
+enquiry-log*.csv

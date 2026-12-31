@@ -79,6 +79,9 @@ replaces this research as the source.
 
 ## 5. Monitoring routine
 
+**Superseded by [`monitoring.md`](monitoring.md)**: exports, weekly review, report sections, evidence rules,
+enquiry log, monthly scorecard and the Day 7 / Week 4 / Week 8 guide. Summary kept below.
+
 **Weekly (15 minutes, Monday):**
 1. Search Console → Performance → Search results → Last 28 days → Export → CSV. Keep each export in a dated
    folder.
