@@ -36,9 +36,10 @@ and `noindex`.
 | Internal links | No broken internal links or anchors. All internal links use trailing slashes, so no redirect hops. |
 | Analytics | GA4 (`G-W9CYXQJ501`, a public measurement ID, not a secret) loads only after consent, via `consent.js`, on the homepage, privacy notice and UK gospel pages. The UK gospel form records `generate_lead`. No Search Console verification tag (verify by DNS instead, see section 8). Regional pages deliberately have no scripts (strict CSP). |
 
-Not checked from here: the live site's HTTPS, `www` and trailing-slash redirects (this environment could not
-reach livingscrollstudios.com). GitHub Pages normally redirects `http://` to `https://` (if "Enforce HTTPS" is on)
-and `/nigeria` to `/nigeria/`. Confirm with Search Console's URL Inspection after launch.
+Live site (checked 31 December 2026): `https://www.` redirects to `https://livingscrollstudios.com/` in one 301;
+`/nigeria` redirects to `/nigeria/` in one 301; the homepage, `robots.txt`, `sitemap.xml` and `/uk-gospel/` return
+200; a missing URL returns a real 404. Plain `http://` could not be tested from this environment: confirm
+"Enforce HTTPS" is ticked in the repository's GitHub Pages settings.
 
 ## 2. What changed
 
