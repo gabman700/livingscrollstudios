@@ -148,10 +148,10 @@ BreadcrumbList. Run Google's Rich Results Test on the live URLs after launch; it
 1. **English disclaimer: approved by the project owner on 31 December 2026.** On `/ai-commercials/`, translated from the approved Portuguese one:
    "Unofficial, uncommissioned creative concept. It is not a Duolingo campaign, product or advertisement, and
    Duolingo does not sponsor, approve or endorse it."
-2. **Merge order:** this branch is independent of the Brazil branch and can be merged on its own; `/brasil/`
-   stays unpublished. When Brazil is approved, merging `brasil-landing-page` afterwards adds the Brazil page, its
-   menu link and its tests; the shared media files are identical. Then add the Brazil link to the service pages'
-   menus and the `en`/`pt-BR` hreflang pair (section 4).
+2. **Release branch:** `release-brasil` = `seo-foundation-main` + `brasil-landing-page`, with the Brazil (BR) link in
+   the service pages' menus and an "em português" link from `/ai-commercials/` to `/brasil/`. `/brasil/` goes live
+   but stays `noindex` (out of Google and the sitemap) until its privacy notice is final; then add the
+   `en`/`pt-BR` hreflang pair (section 4).
 3. **VideoObject `uploadDate`** is `2026-12-30` (when the video was added). Set it to the real publication date
    when merging.
 4. **Search Console** needs the owner's Google account (section 8).

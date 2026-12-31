@@ -56,3 +56,16 @@ test('the navigation row has room for every link on desktop, and the mobile menu
   assert.match(home, /@media\(max-width:1099px\) and \(min-width:1024px\)\{/);
   assert.match(home, /\.mnav-panel\{[^}]*max-height:calc\(100dvh - 90px\);overflow-y:auto/);
 });
+
+test('every page with the main menu offers the same three markets, so Brazil (BR) is reachable site-wide', function () {
+  ['ai-music-videos/index.html', 'ai-commercials/index.html', 'biblical-films/index.html'].forEach(function (f) {
+    const page = read(f);
+    const d = page.match(/<div class="navlinks">([\s\S]*?)<\/div>/)[1];
+    const m = page.match(/<div class="mnav-panel">([\s\S]*?)<\/div>/)[1];
+    [d, m].forEach(function (block) {
+      const markets = hrefs(block).filter(function (l) { return /^\/(south-africa|nigeria|brasil)\/$/.test(l[0]); });
+      assert.deepEqual(markets, [['/south-africa/', 'South Africa (ZAR)'], ['/nigeria/', 'Nigeria (NGN)'], ['/brasil/', 'Brazil (BR)']], f);
+    });
+    assert.ok(page.includes('<a href="/brasil/" hreflang="pt-BR">Brazil (BR)</a>'), f);
+  });
+});
