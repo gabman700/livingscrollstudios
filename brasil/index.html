@@ -3,27 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comerciais musicais com IA para marcas | Living Scroll Studios</title>
+<title>Comerciais musicais e vídeos publicitários para empresas | Living Scroll Studios</title>
 <meta name="description" content="A Living Scroll Studios cria comerciais musicais cinematográficos com IA: música original, personagens que cantam e atuam, humor, emoção e storytelling para marcas e produtos.">
-<!-- PREVIEW / STAGING: noindex until the owner approves publication. Do not add this page to sitemap.xml yet. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://livingscrollstudios.com/brasil/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Living Scroll Studios">
-<meta property="og:title" content="Comerciais musicais com IA para marcas | Living Scroll Studios">
-<meta property="og:description" content="Sua marca merece um comercial que as pessoas não apenas assistem — elas lembram.">
+<meta property="og:title" content="Comerciais musicais e vídeos publicitários para empresas | Living Scroll Studios">
+<meta property="og:description" content="Comerciais musicais originais que fazem sua marca ser lembrada.">
 <meta property="og:url" content="https://livingscrollstudios.com/brasil/">
-<meta property="og:image" content="https://i.ytimg.com/vi/RBP6v1-6Yxs/maxresdefault.jpg">
+<meta property="og:image" content="https://livingscrollstudios.com/brasil/media/compartilhar.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Comerciais musicais com IA para marcas | Living Scroll Studios">
-<meta name="twitter:description" content="Sua marca merece um comercial que as pessoas não apenas assistem — elas lembram.">
-<meta name="twitter:image" content="https://i.ytimg.com/vi/RBP6v1-6Yxs/maxresdefault.jpg">
+<meta name="twitter:title" content="Comerciais musicais e vídeos publicitários para empresas | Living Scroll Studios">
+<meta name="twitter:description" content="Comerciais musicais originais que fazem sua marca ser lembrada.">
+<meta name="twitter:image" content="https://livingscrollstudios.com/brasil/media/compartilhar.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23120f0a'/><text x='32' y='42' font-family='Georgia' font-size='28' fill='%23c9a45c' text-anchor='middle'>LS</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; script-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <style>
 :root{
   --bg:#0f0c08; --bg2:#17130d; --card:#1d1810; --line:#3a2f1e;
@@ -84,7 +83,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .hero-panel .bar{position:relative;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1rem 0}
 .hero-panel .tags{position:relative;display:flex;flex-wrap:wrap;gap:8px}
 .hero-panel .tags span{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem;color:var(--muted)}
-@media(max-width:900px){.hero-panel{justify-self:start;max-width:300px;aspect-ratio:16/10;max-height:none}}
+@media(max-width:900px){.hero-panel{display:none}}
 
 /* serviço */
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:2.4rem}
@@ -160,12 +159,39 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .privacy-box{margin-top:2rem;border:1px dashed var(--line);border-radius:16px;padding:26px;max-width:860px}
 .privacy-box p,.privacy-box li{color:var(--muted);font-size:.92rem}
 .privacy-box ul{margin:.6rem 0 0 1.2rem}
+.form{display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-size:.85rem;color:var(--muted)}
+.form input,.form select{font:inherit;font-size:1rem;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.75rem .8rem;width:100%;min-width:0}
+.form input:focus-visible,.form select:focus-visible,.form button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.form button{border:0;cursor:pointer;font-family:var(--sans)}
+.form-hint{color:var(--muted);font-size:.8rem;margin-top:-6px}
+.form [aria-invalid="true"]{border-color:#ff8f7a}
+.form .err{color:#ffab9b;font-size:.82rem}
+.form-status{color:var(--gold2);font-size:.9rem}
 .draft{color:var(--gold2);font-size:.85rem;margin-bottom:.8rem}
 .ph{background:rgba(201,164,92,.15);padding:0 .25rem;border-radius:4px;color:var(--gold2)}
 
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a:hover{color:var(--gold2)}
+.field,.form fieldset{display:grid;gap:6px;min-width:0}
+.form fieldset{border:0}
+.form legend{font-size:.9rem;color:var(--text);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.form label.chip{display:block;position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:flex;align-items:center;min-height:44px;padding:.55rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font-size:.9rem}
+.chip input:checked+span{border-color:var(--gold2);background:var(--gold2);color:#120f0a;font-weight:600}
+.chip input:focus-visible+span{outline:2px solid var(--gold2);outline-offset:2px}
+.invalid .chip span,.invalid>label input{border-color:#ff8f7a}
+.hp{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+.form-done{display:grid;gap:10px;min-width:0}
+.form-done strong{overflow-wrap:anywhere}
+.contact-panel{grid-template-columns:minmax(0,1fr)}
+.fallback .btn{display:inline-block;text-align:center}
+#portfolio .film{max-width:560px}
+#portfolio article{grid-column:1/-1;justify-self:center;width:100%}
 </style>
 </head>
 <body>
@@ -174,14 +200,14 @@ footer a:hover{color:var(--gold2)}
   <div class="wrap">
     <a class="logo" href="#top">Living Scroll <span>Studios</span></a>
     <div class="navlinks">
-      <a href="#servico">Serviço</a>
       <a href="#portfolio">Portfólio</a>
+      <a href="#servico">Serviço</a>
       <a href="#processo">Processo</a>
       <a href="#perguntas">Perguntas</a>
-      <a href="#orcamento">Orçamento</a>
+      <a href="#orcamento">Proposta</a>
       <a href="#privacidade">Privacidade</a>
     </div>
-    <a class="btn btn-gold" href="#contato" style="padding:.55rem 1rem;font-size:.85rem">Solicitar orçamento</a>
+    <a class="btn btn-gold" href="#contato" style="padding:.55rem 1rem;font-size:.85rem">Solicitar uma proposta comercial</a>
   </div>
 </nav>
 
@@ -190,12 +216,12 @@ footer a:hover{color:var(--gold2)}
 <header class="hero" id="top">
   <div class="wrap">
     <div class="hero-copy">
-      <div class="eyebrow">Comerciais musicais com IA · Para marcas e produtos</div>
-      <h1>Sua marca merece um comercial que as pessoas não apenas assistem — <em>elas lembram.</em></h1>
-      <p class="lead">Na Living Scroll Studios, transformamos produtos e ideias em comerciais cinematográficos com IA, música original, personagens que cantam e atuam, humor, emoção e storytelling.</p>
+      <div class="eyebrow">Estúdio criativo internacional · Para empresas no Brasil</div>
+      <h1>Comerciais musicais originais que fazem sua marca <em>ser lembrada.</em></h1>
+      <p class="lead">Produzimos comerciais musicais e vídeos publicitários para empresas que vão lançar, promover ou reposicionar um produto. Somos um estúdio sediado na Nigéria e atendemos empresas brasileiras de forma remota.</p>
       <div class="ctas">
-        <a class="btn btn-gold" href="#contato">Solicitar orçamento</a>
-        <a class="btn btn-ghost" href="#portfolio">Veja os exemplos</a>
+        <a class="btn btn-gold" href="#contato">Solicitar uma proposta comercial</a>
+        <a class="btn btn-ghost" href="#portfolio">Veja o exemplo</a>
       </div>
       <div class="proof"><span>Música original</span><span>Personagens que cantam</span><span>Formatos 9:16 e 4:5</span></div>
     </div>
@@ -211,9 +237,39 @@ footer a:hover{color:var(--gold2)}
   </div>
 </header>
 
+<section id="portfolio" class="work">
+  <div class="wrap">
+    <div class="eyebrow">Portfólio</div>
+    <h2>Exemplo de conceito criativo.</h2>
+    <p class="lead">O trabalho abaixo é um conceito criativo não comissionado, desenvolvido para demonstrar nossa capacidade de criação. Não é uma campanha contratada por uma marca.</p>
+
+    <div class="film-grid">
+      <article class="film" data-video="yes-pra-tudo">
+        <div class="frame frame-video frame-video--portrait">
+          <video controls preload="none" playsinline width="720" height="1280" poster="media/yes-pra-tudo-portfolio-neutro-poster.jpg" aria-label="YES PRA TUDO!: vídeo do conceito criativo, com legendas em português" aria-describedby="aviso-yes-pra-tudo">
+            <source src="media/yes-pra-tudo-portfolio-neutro.mp4" type="video/mp4">
+            <track kind="captions" srclang="pt-BR" label="Português (Brasil)" src="media/yes-pra-tudo-portfolio-neutro.pt_BR.vtt" default>
+            <p class="video-fallback">Seu navegador não reproduz este vídeo. <a href="media/yes-pra-tudo-portfolio-neutro.mp4" type="video/mp4" download>Baixar o vídeo (MP4)</a>.</p>
+          </video>
+          <p class="video-meta">Vídeo de 39 segundos · 6,4 MB · legendas em português</p>
+        </div>
+        <div class="body">
+          <div class="tag">Conceito criativo · Comercial musical · Comédia</div>
+          <h3>YES PRA TUDO!</h3>
+          <dl class="concept">
+            <div><dt>A ideia</dt><dd>Um conceito de comédia musical para aplicativos e serviços de idiomas, inspirado nos desafios de comunicação do dia a dia.</dd></div>
+            <div><dt>O que mostramos</dt><dd>Uma recepcionista de hotel se mete em mal-entendidos engraçados por causa do inglês e descobre que aprender o idioma a deixa muito mais confiante para se comunicar.</dd></div>
+          </dl>
+          <p class="disclaimer" id="aviso-yes-pra-tudo">Conceito criativo não oficial e não comissionado. Criado pela Living Scroll Studios para demonstrar nosso trabalho.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="servico">
   <div class="wrap">
-    <div class="eyebrow">O que criamos</div>
+    <div class="eyebrow">O que produzimos</div>
     <h2>Um comercial que vira história.</h2>
     <p class="lead">Não fazemos apenas vídeo. Criamos uma pequena história em que o seu produto faz parte do enredo, com música e personagens que o público quer assistir de novo.</p>
     <div class="svc-grid">
@@ -227,58 +283,20 @@ footer a:hover{color:var(--gold2)}
   </div>
 </section>
 
-<section id="portfolio" class="work">
+<section id="para-quem">
   <div class="wrap">
-    <div class="eyebrow">Portfólio</div>
-    <h2>Exemplos de conceitos criativos.</h2>
-    <p class="lead">Os dois trabalhos abaixo são conceitos criativos não comissionados, produzidos para demonstrar nossa capacidade de criação. Não são campanhas contratadas por marcas.</p>
-
-    <div class="film-grid">
-      <article class="film" data-video="deu-rosa">
-        <div class="frame"><span class="frame-title" aria-hidden="true">DEU ROSA!</span><span class="soon">Vídeo em breve</span></div>
-        <template id="video-deu-rosa">
-          <div class="frame frame-video frame-video--portrait">
-            <video controls preload="none" playsinline width="720" height="1280" poster="/brasil/media/deu-rosa-poster.jpg" aria-label="DEU ROSA!: vídeo do conceito criativo, com legendas em português" aria-describedby="aviso-deu-rosa">
-              <source src="/brasil/media/deu-rosa.mp4" type="video/mp4">
-              <track kind="captions" srclang="pt-BR" label="Português (Brasil)" src="/brasil/media/deu-rosa.pt-BR.vtt" default>
-              <p class="video-fallback">Seu navegador não reproduz este vídeo. <a href="/brasil/media/deu-rosa.mp4" type="video/mp4" download>Baixar o vídeo (MP4)</a>.</p>
-            </video>
-          </div>
-        </template>
-        <div class="body">
-          <div class="tag">Conceito criativo · Comercial musical · Humor</div>
-          <h3>DEU ROSA!</h3>
-          <dl class="concept">
-            <div><dt>A ideia</dt><dd>Um conceito para marcas de lava-roupas e cuidados com roupas, que mostra com humor o risco de misturar cores na lavagem.</dd></div>
-            <div><dt>O que mostramos</dt><dd>Uma camisa de time vermelha deixa a camisa branca cor-de-rosa na máquina, e um pequeno desastre doméstico vira uma comédia musical memorável.</dd></div>
-          </dl>
-          <p class="disclaimer" id="aviso-deu-rosa">Conceito criativo não oficial e não comissionado.</p>
-        </div>
-      </article>
-
-      <article class="film" data-video="yes-pra-tudo">
-        <div class="frame frame-video frame-video--portrait">
-          <video controls preload="none" playsinline width="720" height="1280" poster="/brasil/media/yes-pra-tudo-poster.jpg" aria-label="YES PRA TUDO!: vídeo do conceito criativo, com legendas em português" aria-describedby="aviso-yes-pra-tudo">
-            <source src="/brasil/media/yes-pra-tudo.mp4" type="video/mp4">
-            <track kind="captions" srclang="pt-BR" label="Português (Brasil)" src="/brasil/media/yes-pra-tudo.pt-BR.vtt" default>
-            <p class="video-fallback">Seu navegador não reproduz este vídeo. <a href="/brasil/media/yes-pra-tudo.mp4" type="video/mp4" download>Baixar o vídeo (MP4)</a>.</p>
-          </video>
-          <p class="video-meta">Vídeo de 0:41 · 6,3 MB · legendas em português</p>
-        </div>
-        <div class="body">
-          <div class="tag">Conceito criativo · Comercial musical · Comédia</div>
-          <h3>YES PRA TUDO!</h3>
-          <dl class="concept">
-            <div><dt>A ideia</dt><dd>Um conceito de comédia musical para aplicativos e serviços de idiomas, inspirado nos desafios de comunicação do dia a dia.</dd></div>
-            <div><dt>O que mostramos</dt><dd>Uma recepcionista de hotel se mete em mal-entendidos engraçados por causa do inglês e descobre que aprender o idioma a deixa muito mais confiante para se comunicar.</dd></div>
-          </dl>
-          <p class="disclaimer" id="aviso-yes-pra-tudo">Conceito criativo não oficial e não comissionado. Não é uma campanha, produto ou anúncio do Duolingo, que não patrocina, aprova nem endossa este material.</p>
-        </div>
-      </article>
+    <div class="eyebrow">Para quem e o que você recebe</div>
+    <h2>Para empresas com uma campanha pela frente.</h2>
+    <p class="lead">Marcas, lojas e e-commerces, aplicativos, empresas de serviços e agências.</p>
+    <div class="svc-grid">
+      <div class="card"><div class="n">Antes da produção</div><h3>Roteiro para aprovar</h3><p>Você avalia a ideia, a história e o tom do comercial.</p></div>
+      <div class="card"><div class="n">Na entrega</div><h3>Música e vídeo final</h3><p>Música original e vídeo nos formatos combinados, como 9:16 e 4:5.</p></div>
+      <div class="card"><div class="n">Na proposta</div><h3>Condições claras</h3><p>Escopo, etapas, número de revisões, direitos de uso, prazo e valor em dólares (US$).</p></div>
     </div>
-    <p class="note">Os vídeos serão exibidos aqui somente após a aprovação final da publicação.</p>
   </div>
 </section>
+
+
 
 <section id="processo">
   <div class="wrap">
@@ -289,7 +307,7 @@ footer a:hover{color:var(--gold2)}
       <div class="step"><div class="n">2</div><h3>Conceito e roteiro</h3><p>Criamos a história, o tom e a estrutura do comercial para sua aprovação.</p></div>
       <div class="step"><div class="n">3</div><h3>Música e personagens</h3><p>Desenvolvemos a canção, os personagens e a identidade visual.</p></div>
       <div class="step"><div class="n">4</div><h3>Produção</h3><p>Geramos e montamos as cenas com revisão de qualidade em cada etapa.</p></div>
-      <div class="step"><div class="n">5</div><h3>Ajustes</h3><p>Revisamos o material conforme o acordo de revisões de cada proposta.</p></div>
+      <div class="step"><div class="n">5</div><h3>Ajustes</h3><p>Revisamos o material conforme o número de revisões definido na proposta.</p></div>
       <div class="step"><div class="n">6</div><h3>Entrega</h3><p>Você recebe os arquivos nos formatos que precisa para cada canal.</p></div>
     </div>
   </div>
@@ -298,11 +316,11 @@ footer a:hover{color:var(--gold2)}
 <section id="perguntas" class="work">
   <div class="wrap">
     <div class="eyebrow">Perguntas frequentes</div>
-    <h2>Antes de pedir um orçamento.</h2>
+    <h2>Antes de pedir uma proposta.</h2>
     <div class="faq">
       <details>
         <summary>Quanto custa um comercial musical?</summary>
-        <p>Os valores dependem do roteiro, da duração, do número de cenas e das revisões. Por isso trabalhamos com orçamento sob consulta. Conte sobre o seu projeto e enviaremos uma proposta.</p>
+        <p>O valor depende do roteiro, da duração, do número de cenas e das revisões. Por isso, não temos tabela fixa: depois de entender o projeto, apresentamos uma proposta.</p>
       </details>
       <details>
         <summary>Os comerciais são feitos com IA?</summary>
@@ -317,8 +335,8 @@ footer a:hover{color:var(--gold2)}
         <p>Sim. Criamos uma música original em torno da sua marca ou produto, com letra em português e personagens que cantam e atuam.</p>
       </details>
       <details>
-        <summary>Os exemplos mostrados são trabalhos para marcas?</summary>
-        <p>Não. Os exemplos são conceitos criativos não comissionados, criados para demonstrar nosso trabalho.</p>
+        <summary>O exemplo mostrado é um trabalho para uma marca?</summary>
+        <p>Não. É um conceito criativo não comissionado, criado para demonstrar nosso trabalho.</p>
       </details>
     </div>
   </div>
@@ -327,33 +345,38 @@ footer a:hover{color:var(--gold2)}
 <section id="orcamento">
   <div class="wrap quote-grid">
     <div>
-      <div class="eyebrow">Solicitar um orçamento</div>
-      <h2>Vamos transformar sua marca em uma história musical inesquecível?</h2>
-      <p class="lead">Conte um pouco sobre a sua marca e o comercial que você imagina. Respondemos com uma proposta personalizada.</p>
-      <p class="lead" style="margin-top:1rem">Contato direto por e-mail: <a href="mailto:gabrielogunsanya@livingscrollstudios.com?subject=Or%C3%A7amento%20-%20Comercial%20musical" style="color:var(--gold2)">gabrielogunsanya@livingscrollstudios.com</a></p>
+      <div class="eyebrow">Proposta comercial</div>
+      <h2>Solicite uma proposta comercial.</h2>
+      <p class="lead">Preencha o formulário. Vamos ler o seu pedido, entrar em contato por e-mail para entender o projeto e, se fizer sentido, enviar uma proposta em dólares (US$).</p>
     </div>
 
     <div>
       <div class="contact-panel" id="contato">
-        <h3>Peça seu orçamento por e-mail</h3>
-        <p>Envie um e-mail contando sobre o seu projeto. O botão abaixo já abre a mensagem com um roteiro para você preencher:</p>
-        <ul class="contact-list">
-          <li>seu nome, a empresa ou marca e, se tiver, o site ou Instagram;</li>
-          <li>o produto ou serviço que você quer divulgar;</li>
-          <li>o objetivo do comercial e onde ele será usado;</li>
-          <li>prazo e investimento previsto, se já tiver (opcional);</li>
-          <li>a sua ideia, mesmo que simples.</li>
-        </ul>
-        <p>Não precisa ter tudo definido nem entender de produção com IA: uma ideia simples já basta para começarmos a conversa.</p>
-        <a class="btn btn-gold contact-btn" href="mailto:gabrielogunsanya@livingscrollstudios.com?subject=Or%C3%A7amento%20-%20Comercial%20musical&amp;body=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20para%20um%20comercial%20musical.%0D%0A%0D%0ANome%3A%0D%0AEmpresa%20ou%20marca%3A%0D%0ASite%20ou%20Instagram%20%28opcional%29%3A%0D%0AProduto%20ou%20servi%C3%A7o%20que%20voc%C3%AA%20quer%20divulgar%3A%0D%0AObjetivo%20do%20comercial%20%28ex.%3A%20lan%C3%A7ar%20um%20produto%2C%20vender%20mais%2C%20fortalecer%20a%20marca%29%3A%0D%0AOnde%20o%20v%C3%ADdeo%20ser%C3%A1%20usado%20%28ex.%3A%20Reels%2C%20Stories%2C%20TikTok%2C%20feed%29%3A%0D%0APrazo%20desejado%20%28opcional%29%3A%0D%0AInvestimento%20previsto%20%28opcional%29%3A%0D%0AWhatsApp%20com%20c%C3%B3digo%20do%20pa%C3%ADs%20%28opcional%29%3A%0D%0A%0D%0ASua%20ideia%20%28pode%20ser%20simples%29%3A%0D%0A">Enviar e-mail</a>
-        <p class="email-plain">Se o botão não abrir o seu aplicativo de e-mail, copie o endereço e escreva pelo seu e-mail de costume: <span class="email-copy">gabrielogunsanya@<wbr>livingscrollstudios.com</span></p>
-        <!-- WHATSAPP PENDENTE: not rendered. Activate only after the owner provides and approves the number:
-             move the link out of the template, replace NUMERO_APROVADO with the approved number (digits only,
-             with country code) and add Meta/WhatsApp to /brasil/privacidade.html. Never use the Nigerian number. -->
-        <template id="whatsapp-pendente">
-          <a class="btn btn-ghost contact-btn" href="https://wa.me/NUMERO_APROVADO" rel="noopener">Falar no WhatsApp</a>
-        </template>
-        <p class="contact-privacy">Ao nos escrever, seus dados são tratados conforme o nosso <a href="/brasil/privacidade.html">aviso de privacidade</a> (rascunho em revisão jurídica).</p>
+        <h3>Solicitar uma proposta comercial</h3>
+        <form class="form" id="lead-form" novalidate>
+          <p>Oito campos, a maioria de múltipla escolha.</p>
+          <div class="field" data-field="nome"><label>Nome<input name="nome" autocomplete="name" maxlength="80" required></label></div>
+          <div class="field" data-field="email"><label>E-mail<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required></label></div>
+          <fieldset data-field="tipo"><legend>Tipo de negócio</legend><div class="chips"><label class="chip"><input type="radio" name="tipo" value="Loja ou e-commerce"><span>Loja ou e-commerce</span></label><label class="chip"><input type="radio" name="tipo" value="Serviços"><span>Serviços</span></label><label class="chip"><input type="radio" name="tipo" value="Alimentação e bebidas"><span>Alimentação e bebidas</span></label><label class="chip"><input type="radio" name="tipo" value="Aplicativo ou tecnologia"><span>Aplicativo ou tecnologia</span></label><label class="chip"><input type="radio" name="tipo" value="Agência"><span>Agência</span></label><label class="chip"><input type="radio" name="tipo" value="Outro"><span>Outro</span></label></div></fieldset>
+          <fieldset data-field="relacao"><legend>Qual é a sua relação com a empresa?</legend><div class="chips"><label class="chip"><input type="radio" name="relacao" value="Sou dono(a) ou sócio(a)"><span>Sou dono(a) ou sócio(a)</span></label><label class="chip"><input type="radio" name="relacao" value="Trabalho no marketing"><span>Trabalho no marketing</span></label><label class="chip"><input type="radio" name="relacao" value="Sou de uma agência"><span>Sou de uma agência</span></label><label class="chip"><input type="radio" name="relacao" value="Não tenho empresa"><span>Não tenho empresa</span></label></div></fieldset>
+          <fieldset data-field="anuncios"><legend>A empresa investe em anúncios pagos?</legend><div class="chips"><label class="chip"><input type="radio" name="anuncios" value="Sim, atualmente"><span>Sim, atualmente</span></label><label class="chip"><input type="radio" name="anuncios" value="Já investiu"><span>Já investiu</span></label><label class="chip"><input type="radio" name="anuncios" value="Ainda não"><span>Ainda não</span></label></div></fieldset>
+          <fieldset data-field="servico"><legend>Serviço desejado</legend><div class="chips"><label class="chip"><input type="radio" name="servico" value="Comercial musical"><span>Comercial musical</span></label><label class="chip"><input type="radio" name="servico" value="Jingle ou música original"><span>Jingle ou música original</span></label><label class="chip"><input type="radio" name="servico" value="Vídeo promocional cinematográfico"><span>Vídeo promocional cinematográfico</span></label><label class="chip"><input type="radio" name="servico" value="Vídeos curtos para redes sociais"><span>Vídeos curtos para redes sociais</span></label><label class="chip"><input type="radio" name="servico" value="Ainda não sei"><span>Ainda não sei</span></label></div></fieldset>
+          <fieldset data-field="prazo"><legend>Quando pretende iniciar o projeto?</legend><div class="chips"><label class="chip"><input type="radio" name="prazo" value="Em até 30 dias"><span>Em até 30 dias</span></label><label class="chip"><input type="radio" name="prazo" value="Em 1 a 3 meses"><span>Em 1 a 3 meses</span></label><label class="chip"><input type="radio" name="prazo" value="Depois de 3 meses"><span>Depois de 3 meses</span></label><label class="chip"><input type="radio" name="prazo" value="Ainda estou pesquisando"><span>Ainda estou pesquisando</span></label></div></fieldset>
+          <fieldset data-field="investimento"><legend>Orçamento de investimento aproximado (US$)</legend><div class="chips"><label class="chip"><input type="radio" name="investimento" value="Até US$ 300"><span>Até US$ 300</span></label><label class="chip"><input type="radio" name="investimento" value="De US$ 300 a US$ 750"><span>De US$ 300 a US$ 750</span></label><label class="chip"><input type="radio" name="investimento" value="Acima de US$ 750"><span>Acima de US$ 750</span></label><label class="chip"><input type="radio" name="investimento" value="Ainda não defini"><span>Ainda não defini</span></label></div></fieldset>
+          <p class="form-hint">Faixas indicativas do quanto você pretende investir. Não são preços fixos nem pacotes: o escopo e o valor de cada projeto são definidos na proposta.</p>
+          <div class="hp" aria-hidden="true"><label>Não preencha<input name="confirmacao_extra" tabindex="-1" autocomplete="off"></label></div>
+          <p class="contact-privacy">Usaremos seus dados para responder a este pedido e preparar a proposta. Eles são recebidos pelo nosso estúdio, sediado na Nigéria. Consulte o <a href="https://livingscrollstudios.com/brasil/privacidade.html">aviso de privacidade</a>.</p>
+          <button class="btn btn-gold" type="submit">Solicitar uma proposta comercial</button>
+          <p class="form-status" id="form-status" role="status"></p>
+          <p class="fallback" id="form-fallback" hidden><a class="btn btn-ghost" href="mailto:gabrielogunsanya@livingscrollstudios.com">Enviar minhas respostas por e-mail</a></p>
+        </form>
+        <div class="form-done" id="form-done" tabindex="-1" hidden>
+          <h3>Pedido recebido.</h3>
+          <p>Obrigado! Registramos o seu pedido e vamos responder para <strong data-email></strong>. Se não encontrar nossa resposta, confira a caixa de spam.</p>
+        </div>
+        <noscript><p>Para pedir uma proposta, escreva para o e-mail abaixo.</p></noscript>
+        <p class="fallback" id="whatsapp" hidden><a class="btn btn-ghost" rel="noopener">Falar pelo WhatsApp (número da Nigéria, +234)</a></p>
+        <p class="email-plain">Prefere e-mail? Escreva para <a href="mailto:gabrielogunsanya@livingscrollstudios.com?subject=Proposta%20comercial"><span class="email-copy">gabrielogunsanya@<wbr>livingscrollstudios.com</span></a></p>
       </div>
     </div>
   </div>
@@ -364,16 +387,9 @@ footer a:hover{color:var(--gold2)}
     <div class="eyebrow">Privacidade e LGPD</div>
     <h2>Seus dados, usados com cuidado.</h2>
     <div class="privacy-box">
-      <p class="draft">RASCUNHO PARA REVISÃO. Este texto ainda não foi validado por profissional jurídico. Campos marcados precisam de confirmação antes da publicação.</p>
-      <p>Esta página não tem formulário ativo e não coleta dados por formulário. O contato é feito por e-mail: quando você nos escreve, tratamos o seu endereço de e-mail e as informações que você decidir nos enviar.</p>
-      <ul>
-        <li>Usamos esses dados para responder ao seu pedido de orçamento e preparar uma proposta; se você se tornar cliente, também para realizar o projeto e manter registros, conforme o aviso completo.</li>
-        <li>Controlador: Living Scroll Studios, estúdio sediado na Nigéria (nome empresarial e registro: <span class="ph">[a confirmar, se houver]</span>).</li>
-        <li>Contato para solicitações de privacidade: <a href="mailto:gabrielogunsanya@livingscrollstudios.com?subject=Privacidade%20-%20LGPD" style="color:var(--gold2)">gabrielogunsanya@livingscrollstudios.com</a>.</li>
-        <li>Prazo de retenção: contatos que não se tornam projetos, 12 meses após o último contato; registros de clientes, até 6 anos para fins contábeis <span class="ph">[prazos a confirmar para titulares no Brasil]</span>.</li>
-        <li>Base legal: <span class="ph">[a confirmar pelo jurídico]</span>; as sugestões em revisão estão no aviso completo.</li>
-      </ul>
-      <p style="margin-top:.8rem">Nos termos do art. 18 da Lei Geral de Proteção de Dados, você pode solicitar confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade e informações sobre o compartilhamento dos seus dados. A revogação do consentimento se aplica somente quando o tratamento se basear no consentimento. Consulte também nosso <a href="/brasil/privacidade.html" style="color:var(--gold2)">aviso de privacidade completo</a> (rascunho em revisão jurídica).</p>
+      <p>Pelo formulário coletamos nome, e-mail, tipo de negócio, sua relação com a empresa, se ela investe em anúncios pagos, serviço desejado, início previsto e faixa de investimento, além da identificação da campanha quando ela estiver no endereço da página.</p>
+      <p style="margin-top:.8rem">Usamos esses dados para responder ao seu pedido e preparar uma proposta. Eles são registrados em serviços do Google usados pelo nosso estúdio, sediado na Nigéria, e por isso saem do Brasil.</p>
+      <p style="margin-top:.8rem">Para acessar, corrigir ou excluir seus dados, escreva para <a href="mailto:gabrielogunsanya@livingscrollstudios.com?subject=Privacidade%20-%20LGPD" style="color:var(--gold2)">gabrielogunsanya@<wbr>livingscrollstudios.com</a>. Consulte o <a href="https://livingscrollstudios.com/brasil/privacidade.html" style="color:var(--gold2)">aviso de privacidade completo</a>.</p>
     </div>
   </div>
 </section>
@@ -383,9 +399,9 @@ footer a:hover{color:var(--gold2)}
 <footer>
   <div class="wrap">
     <span>© 2027 Living Scroll Studios. Comerciais musicais com IA para marcas e empresas.</span>
-    <span><a href="/brasil/privacidade.html">Privacidade</a></span>
+    <span><a href="https://livingscrollstudios.com/brasil/privacidade.html">Privacidade</a></span>
   </div>
 </footer>
-
+<script src="form.js" defer></script>
 </body>
 </html>
