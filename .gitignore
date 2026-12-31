@@ -2,3 +2,5 @@
 gsc-exports/
 seo-reports/
 enquiry-log*.csv
+# ...except the blank template (headers only), which is part of the monitoring guide.
+!docs/seo/templates/enquiry-log.csv
