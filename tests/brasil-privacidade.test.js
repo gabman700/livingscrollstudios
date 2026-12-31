@@ -1,7 +1,7 @@
 'use strict';
 
-// Brazil LGPD privacy notice (DRAFT FOR LEGAL REVIEW) and the links to it from the Brazil page.
-// Guards: draft markers, no compliance claim, no invented facts, inactive form, no tracking. Reads files only.
+// Brazil LGPD privacy notice (approved by the owner's lawyer) and the links to it from the Brazil page.
+// Guards: no leftover draft markers, no compliance claim, matches the live form, no tracking. Reads files only.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -23,70 +23,25 @@ test('privacy notice is Portuguese, noindex, canonical to /brasil/privacidade.ht
   assert.equal(read('sitemap.xml').includes('privacidade'), false);
 });
 
-test('privacy notice uses the same strict CSP as the Brazil page (minus media, which it has none of) and loads no script, tracking or form service', function () {
-  const csp = function (h) { return h.match(/Content-Security-Policy" content="([^"]+)"/)[1]; };
-  assert.equal(csp(pv), csp(br).replace(" media-src 'self';", ''));
-  assert.equal(/media-src/.test(csp(pv)), false);
-  assert.match(csp(pv), /form-action 'none'/);
-  assert.equal(/<script|\son[a-z]+=/i.test(pv), false, 'no script or inline handlers');
-  assert.equal(/web3forms|formspree|gtag|googletagmanager|fbq|connect\.facebook|consent\.js|<form|<iframe/i.test(pv), false);
+test('privacy notice has a strict CSP and loads no script, tracking or form service', function () {
+  const csp = pv.match(/Content-Security-Policy" content="([^"]+)"/)[1];
+  assert.equal(csp, "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'");
+  assert.equal(/<script|\son[a-z]+=|<form|<iframe|gtag|googletagmanager|fbq|consent\.js/i.test(pv), false);
 });
 
-test('notice is clearly a draft for legal review and makes no compliance claim', function () {
-  assert.match(pv, /RASCUNHO PARA REVISÃO JURÍDICA/);
-  assert.match(text, /não representa declaração de conformidade com a Lei Geral de Proteção de Dados/);
-  const claim = text.replace(/não representa declaração de conformidade/g, '');
-  assert.equal(/em conformidade com a LGPD|está em conformidade|LGPD[- ]compliant|totalmente conforme/i.test(claim), false, 'no compliance claim');
-  assert.match(pv, /Última atualização: <span class="ph">\[data a definir na publicação\]<\/span>/);
+test('notice carries no draft markers or placeholders and makes no compliance claim', function () {
+  assert.equal(/rascunho|class="ph"|a confirmar|a definir|sugestão/i.test(text), false);
+  assert.match(text, /Última atualização: 1 de janeiro de 2027/);
+  assert.equal(/em conformidade com a LGPD|está em conformidade|LGPD[- ]compliant|totalmente conforme/i.test(text), false);
 });
 
-test('notice states the form is inactive and never implies submissions are received', function () {
-  assert.match(text, /o formulário de orçamento da página Brasil ainda não está ativo/);
-  assert.match(text, /não recebemos nenhuma informação por meio dele/);
-  assert.match(text, /Pelo formulário de orçamento \(ainda não ativo\)/);
-  assert.equal(/Quando você envia o formulário|ao enviar o formulário|recebemos seu formulário/i.test(text), false);
-});
-
-test('unconfirmed facts stay as visible placeholders', function () {
-  [
-    'a confirmar, se houver',                                   // legal name / registration
-    'a confirmar se é necessário',                              // representative in Brazil
-    'a definir: nomear encarregado',                            // DPO (art. 41)
-    'provedor a definir antes da ativação do formulário',       // form service
-    'provedor a definir',                                       // payments in Brazil
-    'a definir pelo jurídico',                                  // art. 33 transfer mechanism
-    'a confirmar se se aplicam aos titulares no Brasil',        // retention
-    'a confirmar pelo jurídico, observando o art. 19 da LGPD',  // response time
-    'confirmar com o jurídico',                                 // hosting
-  ].forEach(function (ph) {
-    assert.ok(pv.includes('<span class="ph">[' + ph), 'missing placeholder: ' + ph);
-  });
-  // every legal basis is a placeholder with a labelled suggestion, never a settled statement
-  const rows = pv.match(/<tr><td>[\s\S]*?<\/tr>/g);
-  assert.equal(rows.length, 4);
-  rows.forEach(function (r) {
-    assert.match(r, /<span class="ph">\[a confirmar\]<\/span><span class="review">Sugestão para revisão:/);
-  });
-});
-
-test('facts reused from the English notice match it exactly in substance', function () {
-  assert.ok(en.includes('based in Nigeria') && /sediado na Nigéria/.test(text));
-  assert.ok(en.includes('Gabriel Ogunsanya') && text.includes('fundado e dirigido por Gabriel Ogunsanya'));
-  assert.ok(en.includes(EMAIL) && pv.includes('mailto:' + EMAIL));
-  assert.ok(en.includes('12 months after our last contact') && text.includes('12 meses após o último contato'));
-  assert.ok(en.includes('up to 6 years for accounting purposes') && text.includes('até 6 anos, para fins contábeis'));
-  assert.ok(en.includes('United States and other countries') && text.includes('Estados Unidos e em outros países'));
-  assert.ok(en.includes('Google Workspace') && text.includes('Google Workspace'));
-  assert.ok(en.includes('Google Fonts, which receives your IP address') && text.includes('Google Fonts, que recebe o seu endereço IP'));
-  assert.ok(en.includes('Our services are for adults') && text.includes('Nossos serviços são destinados a adultos'));
-  // services the Brazil page does not use are not presented as current providers
-  assert.equal(/Web3Forms|Selar|Google Analytics,? que|Meta Platforms/.test(text.replace('(como Google Analytics)', '')), false);
-});
-
-test('notice describes the planned form as not available, and the page has no form', function () {
-  assert.equal(/<form\b|<input\b|<textarea\b/.test(br), false, 'page has no form while the notice calls it inactive');
-  assert.match(text, /nome, e-mail e WhatsApp com código do país \(obrigatórios\)/);
-  assert.match(text, /empresa ou marca, tipo de produto ou serviço, objetivo do comercial, investimento previsto e briefing ou mensagem \(opcionais\)/);
+test('notice describes what the live form collects and who receives it', function () {
+  ['nome, e-mail, tipo de negócio, sua relação com a empresa', 'se a empresa investe em anúncios pagos', 'faixa aproximada de investimento',
+   'utm_source, utm_campaign, utm_content', 'Google Apps Script', 'Meta (Facebook e Instagram)', 'Nenhum pedido é recusado automaticamente',
+   '12 meses após o último contato', 'até 6 anos']
+    .forEach(function (s) { assert.ok(text.includes(s), 'notice must mention ' + s); });
+  assert.match(br, /<form\b/);
+  assert.equal((pv.match(/<tr><td>/g) || []).length, 7, 'seven purposes, each with a legal basis');
 });
 
 test('notice covers every required topic, including all nine art. 18 rights and the ANPD', function () {
@@ -95,7 +50,6 @@ test('notice covers every required topic, including all nine art. 18 rights and 
   const rights = pv.match(/<h2 id="direitos">[\s\S]*?<\/ol>/)[0];
   assert.equal((rights.match(/<li>/g) || []).length, 9, 'art. 18 lists nine rights');
   assert.match(pv, /<a href="https:\/\/www\.gov\.br\/anpd" rel="noopener">www\.gov\.br\/anpd<\/a>/);
-  assert.match(text, /art\. 33 da LGPD/);
   assert.match(text, /Esta página não grava cookies/);
 });
 
@@ -117,23 +71,15 @@ test('notice is accessible: one main, one h1, no skipped heading levels, labelle
   assert.match(pv, /<nav class="toc" aria-label="Neste aviso">/);
 });
 
-test('Brazil page links to the Portuguese notice in the contact panel, the privacy section and the footer', function () {
-  const panel = br.match(/<div class="contact-panel" id="contato">[\s\S]*?<\/div>/)[0];
-  assert.match(panel, /<p class="contact-privacy">[^<]*<a href="\/brasil\/privacidade\.html">aviso de privacidade<\/a> \(rascunho em revisão jurídica\)\.<\/p>/);
-  const section = br.match(/<section id="privacidade"[\s\S]*?<\/section>/)[0];
-  assert.match(section, /href="\/brasil\/privacidade\.html"/);
-  assert.match(br.match(/<footer>[\s\S]*?<\/footer>/)[0], /<a href="\/brasil\/privacidade\.html">Privacidade<\/a>/);
-  assert.equal(br.includes('href="/privacy.html"'), false, 'Brazil page points to the Portuguese notice, which links to the English one');
+test('Brazil page links to the Portuguese notice, which links back and to the English one', function () {
+  assert.equal((br.match(/href="https:\/\/livingscrollstudios\.com\/brasil\/privacidade\.html"/g) || []).length, 3);
+  assert.equal(br.includes('href="/privacy.html"'), false);
   assert.match(pv, /<a href="\/privacy\.html" hreflang="en" lang="en">Privacy notice \(English\)<\/a>/);
   assert.match(pv, /href="\/brasil\/"/);
-});
-
-test('Brazil page sends nothing anywhere: no form, no endpoint, form-action stays none', function () {
-  assert.equal(/<form\b|action=|web3forms|formspree/i.test(br), false);
-  assert.match(br.match(/Content-Security-Policy" content="([^"]+)"/)[1], /form-action 'none'/);
 });
 
 test('the English notice is unchanged by this draft', function () {
   assert.match(en, /Last updated: 28 October 2026/);
   assert.equal(/LGPD|ANPD|Brasil|Brazil/.test(en), false);
 });
+

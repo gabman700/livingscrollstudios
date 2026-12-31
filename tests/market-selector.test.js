@@ -46,7 +46,6 @@ test('it is a market selector, not a currency switch: USD pricing stays and no B
 test('the destination exists and is the Brazilian landing page in Brazilian Portuguese', function () {
   assert.match(br, /<html lang="pt-BR">/);
   assert.match(br, /<article class="film"[^>]*data-video="yes-pra-tudo"/);
-  assert.match(br, /<article class="film"[^>]*data-video="deu-rosa"/);
 });
 
 test('the navigation row has room for every link on desktop, and the mobile menu scrolls on short screens', function () {

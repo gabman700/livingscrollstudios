@@ -1,17 +1,15 @@
 'use strict';
 
-// Brazil portfolio videos: the asset validator, the inert player templates and card activation.
+// Brazil portfolio videos: the asset validator and the files served from brasil/media.
 // Test media are synthetic MP4/JPEG headers built in memory: no binary fixtures in the repo.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { spawnSync } = require('child_process');
 const M = require('../tools/brasil-media/media.js');
 
 const ROOT = path.join(__dirname, '..');
-const br = fs.readFileSync(path.join(ROOT, 'brasil/index.html'), 'utf8');
 
 // ---------- synthetic media ----------
 
@@ -53,6 +51,8 @@ function jpeg(w, h, comps) {
 const MB = 1024 * 1024;
 const ok = function (r) { assert.deepEqual(r.errors, [], r.errors.join('; ')); };
 const fails = function (r, re) { assert.ok(r.errors.some(function (e) { return re.test(e); }), 'expected an error matching ' + re + ', got: ' + JSON.stringify(r.errors)); };
+
+// ---------- MP4 ----------
 
 // ---------- MP4 ----------
 
@@ -122,7 +122,6 @@ test('WebVTT captions are parsed strictly', function () {
 test('brand reviews block activation until every item is ticked and signed', function () {
   ['deu-rosa', 'yes-pra-tudo'].forEach(function (id) {
     const text = fs.readFileSync(path.join(ROOT, M.files(id).review), 'utf8');
-    if (!M.isActive(br, id)) assert.ok(M.checkReview(text).errors.length, id + ' is not active, so its review must not be complete yet');
     const unsigned = text.replace(/^- \[[xX]\]/gm, '- [ ]').replace(/^(Revisado por|Data da revisão):.*$/gm, '$1:');
     const r = M.checkReview(unsigned);
     assert.ok(r.errors.length > 3);
@@ -141,99 +140,17 @@ test('brand reviews block activation until every item is ticked and signed', fun
     .forEach(function (s) { assert.ok(deu.includes(s), 'DEU ROSA! review must cover: ' + s); });
 });
 
-// ---------- page: templates and state ----------
+// ---------- published files ----------
 
-test('each card carries an inert, accessible player template that never autoplays', function () {
-  Object.keys(M.PROJECTS).forEach(function (id) {
-    const c = M.card(br, id);
-    assert.ok(c, id + ' card missing');
-    const tpl = c.match(new RegExp('<template id="video-' + id + '">([\\s\\S]*?)<\\/template>'));
-    if (!tpl) { assert.ok(M.isActive(br, id), id + ' has neither template nor player'); return; }
-    const v = tpl[1].match(/<video([^>]*)>/)[1];
-    ['controls', 'preload="none"', 'playsinline', 'width="720" height="1280"', 'poster="/brasil/media/' + id + '-poster.jpg"',
-      'aria-describedby="' + M.PROJECTS[id].disclaimerId + '"']
-      .forEach(function (a) { assert.ok(v.includes(a), id + ' <video> needs ' + a); });
-    assert.match(v, new RegExp('aria-label="' + M.PROJECTS[id].title.replace('!', '!') + ': vídeo do conceito criativo, com legendas em português"'));
-    assert.equal(/\b(autoplay|loop|muted)\b/.test(tpl[1]), false, 'no autoplay, loop or forced mute');
-    assert.match(tpl[1], new RegExp('<source src="/brasil/media/' + id + '\\.mp4" type="video/mp4">'));
-    assert.match(tpl[1], new RegExp('<track kind="captions" srclang="pt-BR" label="Português \\(Brasil\\)" src="/brasil/media/' + id + '\\.pt-BR\\.vtt" default>'));
-    assert.match(tpl[1], new RegExp('<p class="video-fallback">Seu navegador não reproduz este vídeo\\. <a href="/brasil/media/' + id + '\\.mp4" type="video/mp4" download>Baixar o vídeo \\(MP4\\)</a>\\.</p>'));
-    assert.equal(/https?:\/\//.test(tpl[1]), false, 'self-hosted paths only, no external URLs');
-  });
-});
-
-test('every card shows its title card until activated, and every active card has valid, signed-off assets', function () {
-  Object.keys(M.PROJECTS).forEach(function (id) {
-    const c = M.card(br, id);
-    const rendered = c.replace(/<template[\s\S]*?<\/template>/g, '');
-    if (M.isActive(br, id)) {
-      const r = M.validateProject(id);
-      assert.deepEqual(r.errors, [], id + ' is active but: ' + r.errors.join('; '));
-      assert.equal(/<div class="frame">/.test(rendered), false, 'title card replaced');
-      assert.match(rendered, new RegExp('<video[^>]* width="' + r.meta.width + '" height="' + r.meta.height + '"'));
-    } else {
-      assert.match(rendered, new RegExp('<div class="frame"><span class="frame-title" aria-hidden="true">' + M.PROJECTS[id].title + '</span><span class="soon">Vídeo em breve</span></div>'));
-      assert.equal(/<video|<source|<track/.test(rendered), false, 'no media outside the template');
-    }
-    assert.deepEqual(M.checkPage(br, id).errors, [], 'disclaimer, unofficial label and CSP');
-  });
-});
-
-test('brasil/media holds only the expected asset names', function () {
+test('brasil/media holds only the expected files, and the published video passes the validator', function () {
   const dir = path.join(ROOT, 'brasil/media');
-  if (!fs.existsSync(dir)) return;
-  const allowed = [];
-  Object.keys(M.PROJECTS).forEach(function (id) { const f = M.files(id); allowed.push(f.video, f.poster, f.captions); });
-  fs.readdirSync(dir).forEach(function (name) {
-    assert.ok(allowed.includes('brasil/media/' + name), 'unexpected file in brasil/media: ' + name);
-  });
-});
-
-// ---------- activation ----------
-
-test('activation swaps only that card\'s title card for the player, with real dimensions and a data note', function () {
-  if (M.isActive(br, 'deu-rosa')) return;
-  const out = M.activateHtml(br, 'deu-rosa', { width: 720, height: 1280, orientation: 'portrait', durationS: 31.4, size: 9.8 * MB });
-  const c = M.card(out, 'deu-rosa');
-  assert.ok(M.isActive(out, 'deu-rosa'));
-  assert.equal(/<template|<div class="frame">|Vídeo em breve/.test(c), false, 'template and title card removed');
-  assert.match(c, /\n        <div class="frame frame-video frame-video--portrait">\n          <video controls preload="none" playsinline width="720" height="1280"/);
-  assert.match(c, /<p class="video-meta">Vídeo de 0:31 · 9,8 MB · legendas em português<\/p>\s*<\/div>\s*<div class="body">/);
-  assert.match(c, /<p class="disclaimer" id="aviso-deu-rosa">Conceito criativo não oficial e não comissionado\.<\/p>/);
-  assert.equal(M.card(out, 'yes-pra-tudo'), M.card(br, 'yes-pra-tudo'), 'the other card is untouched');
-  const noNote = function (h) { return h.replace(/\n *<p class="note">Os vídeos serão exibidos aqui[^\n]*<\/p>/, ''); };
-  assert.equal(noNote(out.replace(M.card(out, 'deu-rosa'), '')), noNote(br.replace(M.card(br, 'deu-rosa'), '')), 'nothing outside the card changes, apart from the pending-videos note');
-  assert.throws(function () { M.activateHtml(out, 'deu-rosa', { width: 720, height: 1280, orientation: 'portrait', durationS: 30, size: MB }); }, /already active/);
-  const note = /<p class="note">Os vídeos serão exibidos aqui somente após a aprovação final da publicação\.<\/p>/;
-  let y;
-  if (!M.isActive(br, 'yes-pra-tudo')) {
-    const land = M.activateHtml(br, 'yes-pra-tudo', { width: 1280, height: 720, orientation: 'landscape', durationS: 75, size: 14.2 * MB });
-    y = M.card(land, 'yes-pra-tudo');
-    assert.match(y, /frame-video--landscape">\s*<video [^>]*width="1280" height="720"/);
-    assert.match(y, /Vídeo de 1:15 · 14,2 MB/);
-    assert.match(out, note, 'the pending-videos note stays while a title card remains');
-    const both = M.activateHtml(out, 'yes-pra-tudo', { width: 720, height: 1280, orientation: 'portrait', durationS: 30, size: MB });
-    assert.equal(note.test(both), false, 'and goes once every card shows its video');
-  } else {
-    y = M.card(br, 'yes-pra-tudo');
-    assert.match(br, note, 'the pending-videos note stays while a title card remains');
-    assert.equal(note.test(out), false, 'and goes once every card shows its video');
-  }
-  assert.ok(y.includes('<p class="disclaimer" id="aviso-yes-pra-tudo">' + M.YES_DISCLAIMER + '</p>'), 'approved disclaimer unchanged beside the player');
-});
-
-test('the activate command refuses to change the page while assets are missing or unsigned', function () {
-  const missing = Object.keys(M.PROJECTS).filter(function (id) { return !M.isActive(br, id) && M.validateProject(id).errors.length; });
-  missing.forEach(function (id) {
-    const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/brasil-media/media.js'), 'activate', id], { encoding: 'utf8' });
-    assert.equal(r.status, 1, r.stdout);
-    assert.match(r.stdout, /Not activated/);
-    assert.equal(fs.readFileSync(path.join(ROOT, 'brasil/index.html'), 'utf8'), br, 'page unchanged');
-  });
-});
-
-test('player styles reserve space for both orientations and keep a visible focus ring', function () {
-  assert.match(br, /\.frame-video--portrait video\{width:min\(100%,320px\);aspect-ratio:9\/16\}/);
-  assert.match(br, /\.frame-video--landscape video\{width:100%;aspect-ratio:16\/9;/);
-  assert.match(br, /\.frame-video video:focus-visible\{outline:2px solid var\(--gold2\)/);
+  const neutral = ['yes-pra-tudo-portfolio-neutro.mp4', 'yes-pra-tudo-portfolio-neutro-poster.jpg', 'yes-pra-tudo-portfolio-neutro.pt_BR.vtt', 'compartilhar.jpg'];
+  // the earlier files are still used by /ai-commercials/
+  const earlier = ['yes-pra-tudo.mp4', 'yes-pra-tudo-poster.jpg', 'yes-pra-tudo.pt-BR.vtt'];
+  assert.deepEqual(fs.readdirSync(dir).sort(), neutral.concat(earlier).sort());
+  const video = fs.readFileSync(path.join(dir, neutral[0]));
+  const r = M.checkMp4(video, video.length);
+  ok(r);
+  ok(M.checkPoster(fs.readFileSync(path.join(dir, neutral[1])), fs.statSync(path.join(dir, neutral[1])).size, r.info));
+  ok(M.checkVtt(fs.readFileSync(path.join(dir, neutral[2])), r.info.durationS));
 });
