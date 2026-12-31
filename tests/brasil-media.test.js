@@ -145,9 +145,7 @@ test('brand reviews block activation until every item is ticked and signed', fun
 test('brasil/media holds only the expected files, and the published video passes the validator', function () {
   const dir = path.join(ROOT, 'brasil/media');
   const neutral = ['yes-pra-tudo-portfolio-neutro.mp4', 'yes-pra-tudo-portfolio-neutro-poster.jpg', 'yes-pra-tudo-portfolio-neutro.pt_BR.vtt', 'compartilhar.jpg'];
-  // the earlier files are still used by /ai-commercials/
-  const earlier = ['yes-pra-tudo.mp4', 'yes-pra-tudo-poster.jpg', 'yes-pra-tudo.pt-BR.vtt'];
-  assert.deepEqual(fs.readdirSync(dir).sort(), neutral.concat(earlier).sort());
+  assert.deepEqual(fs.readdirSync(dir).sort(), neutral.slice().sort());
   const video = fs.readFileSync(path.join(dir, neutral[0]));
   const r = M.checkMp4(video, video.length);
   ok(r);

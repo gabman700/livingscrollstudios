@@ -177,20 +177,21 @@ test('music video page repeats the USD packages exactly as the homepage and book
 test('commercials page: the concept is labelled unofficial and never presented as a brand campaign', function () {
   const html = read('ai-commercials/index.html');
   const card = html.match(/<article class="concept">([\s\S]*?)<\/article>/)[1];
-  assert.match(card, /<p class="disclaimer" id="yes-disclaimer">Unofficial, uncommissioned creative concept\. It is not a Duolingo campaign, product or advertisement, and Duolingo does not sponsor, approve or endorse it\.<\/p>/);
+  assert.match(card, /<p class="disclaimer" id="yes-disclaimer">Unofficial, uncommissioned creative concept, created by Living Scroll Studios to demonstrate our work\.<\/p>/);
   assert.match(card, /aria-describedby="yes-disclaimer"/);
   assert.match(html, /It is not a campaign commissioned by any brand\./);
-  assert.equal(/(commissioned|sponsored|approved|endorsed) by Duolingo|Duolingo (commissioned|sponsored|approved|endorsed)|official Duolingo|for Duolingo|client:/i.test(visible(html)), false);
+  assert.equal(/duolingo/i.test(html), false, 'the concept is brand-neutral');
+  assert.equal(/client:/i.test(visible(html)), false);
   const video = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(function (n) { return n['@type'] === 'VideoObject'; });
   ['name', 'description', 'thumbnailUrl', 'contentUrl', 'uploadDate', 'duration'].forEach(function (k) { assert.ok(video[k], 'VideoObject ' + k); });
-  assert.match(video.description, /Unofficial, uncommissioned creative concept, not a Duolingo campaign\./);
+  assert.match(video.description, /Unofficial, uncommissioned creative concept made to demonstrate our work\./);
   [video.thumbnailUrl, video.contentUrl].forEach(function (u) {
     assert.ok(u.startsWith(SITE + '/brasil/media/'));
     assert.ok(fs.existsSync(path.join(ROOT, u.replace(SITE + '/', ''))), u + ' exists');
     assert.ok(card.includes(u.replace(SITE, '')), u + ' is the video shown on the page');
   });
-  assert.match(card, /<video controls preload="none" playsinline width="720" height="1280" poster="\/brasil\/media\/yes-pra-tudo-poster\.jpg"/);
-  assert.match(card, /<track kind="captions" srclang="pt-BR"[^>]*src="\/brasil\/media\/yes-pra-tudo\.pt-BR\.vtt" default>/);
+  assert.match(card, /<video controls preload="none" playsinline width="720" height="1280" poster="\/brasil\/media\/yes-pra-tudo-portfolio-neutro-poster\.jpg"/);
+  assert.match(card, /<track kind="captions" srclang="pt-BR"[^>]*src="\/brasil\/media\/yes-pra-tudo-portfolio-neutro\.pt_BR\.vtt" default>/);
 });
 
 test('portfolio images on the service pages have alt text, dimensions and lazy loading', function () {
