@@ -143,7 +143,7 @@ BreadcrumbList. Run Google's Rich Results Test on the live URLs after launch; it
 
 ## 6. Remaining blockers and decisions for the owner
 
-1. **Approve the English disclaimer** on `/ai-commercials/` (a translation of the approved Portuguese one):
+1. **English disclaimer: approved by the project owner on 31 December 2026.** On `/ai-commercials/`, translated from the approved Portuguese one:
    "Unofficial, uncommissioned creative concept. It is not a Duolingo campaign, product or advertisement, and
    Duolingo does not sponsor, approve or endorse it."
 2. **Merge order:** this branch contains the Brazil branch. Merging it also publishes the `/brasil/` page (still
