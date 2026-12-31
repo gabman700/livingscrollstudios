@@ -225,3 +225,11 @@ test('enquiry click events are consent-gated and carry no personal data', functi
   assert.deepEqual(Array.from(block.matchAll(/\['(\w+)', \{ (\w+): '(\w+)' \}\]/g), function (m) { return m.slice(1).join(' '); }),
     ['contact_click method email', 'contact_click method whatsapp', 'booking_click link_type deposit_checkout', 'booking_click link_type booking_page']);
 });
+
+test('regional pages link to the matching service pages, so their authority reaches them', function () {
+  ['south-africa/index.html', 'nigeria/index.html', 'uk-gospel/index.html'].forEach(function (f) {
+    const page = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    assert.ok(page.includes('href="/biblical-films/"'), f + ' → /biblical-films/');
+    assert.ok(page.includes('href="/ai-music-videos/"'), f + ' → /ai-music-videos/');
+  });
+});

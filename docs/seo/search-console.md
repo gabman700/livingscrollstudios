@@ -20,6 +20,10 @@ Search Console account).
 
 ## 2. Is Search Console already connected?
 
+**Update, 31 Dec 2026:** verified by the owner (DNS TXT record confirmed public), sitemap submitted (Success, 8
+URLs), GA4 linked. Current status, baseline and plan: [`growth-plan.md`](growth-plan.md). The notes below record
+the pre-verification check.
+
 - **DNS:** no `google-site-verification` TXT record on `livingscrollstudios.com`, so a Domain property has not been
   verified by DNS.
 - **Site:** no verification `<meta>` tag and no `google*.html` file.
