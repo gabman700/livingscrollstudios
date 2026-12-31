@@ -164,6 +164,9 @@ BreadcrumbList. Run Google's Rich Results Test on the live URLs after launch; it
 
 ## 7. Search Console and analytics
 
+The full, checked setup (DNS at Squarespace, records to leave alone, indexing order, measuring without artificial
+traffic) and the current 90-day plan are in [`search-console.md`](search-console.md).
+
 1. Add a **Domain property** for `livingscrollstudios.com` in Google Search Console and verify it with the DNS TXT
    record (covers http/https/www; no file or tag in this public repo).
 2. Submit `https://livingscrollstudios.com/sitemap.xml`.
