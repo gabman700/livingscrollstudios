@@ -1,0 +1,8 @@
+# GitHub Pages build settings. The site is plain static HTML; Jekyll only copies it.
+# Keep repository-only material (tests, tools, notes) off the public website,
+# so Markdown files are not turned into indexable pages.
+exclude:
+  - tests
+  - tools
+  - docs
+  - README.md

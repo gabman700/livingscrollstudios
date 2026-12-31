@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://livingscrollstudios.com/</loc></url>
-  <url><loc>https://livingscrollstudios.com/nigeria/</loc></url>
-  <url><loc>https://livingscrollstudios.com/south-africa/</loc></url>
+  <url><loc>https://livingscrollstudios.com/ai-music-videos/</loc></url>
+  <url><loc>https://livingscrollstudios.com/ai-commercials/</loc></url>
+  <url><loc>https://livingscrollstudios.com/biblical-films/</loc></url>
+  <url><loc>https://livingscrollstudios.com/uk-gospel/</loc></url>
+  <url>
+    <loc>https://livingscrollstudios.com/south-africa/</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://livingscrollstudios.com/south-africa/"/>
+    <xhtml:link rel="alternate" hreflang="en-NG" href="https://livingscrollstudios.com/nigeria/"/>
+  </url>
+  <url>
+    <loc>https://livingscrollstudios.com/nigeria/</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://livingscrollstudios.com/south-africa/"/>
+    <xhtml:link rel="alternate" hreflang="en-NG" href="https://livingscrollstudios.com/nigeria/"/>
+  </url>
   <url><loc>https://livingscrollstudios.com/privacy.html</loc></url>
 </urlset>

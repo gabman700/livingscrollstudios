@@ -30,10 +30,12 @@ test('the existing Biblical and Music films are kept', function () {
 });
 
 test('the Featured Shorts filter is present and the existing filters are unchanged', function () {
-  assert.match(html, /<button class="on" data-f="all">All<\/button>/);
-  assert.match(html, /<button data-f="bible">Biblical &amp; worship<\/button>/);
-  assert.match(html, /<button data-f="music">Music videos<\/button>/);
-  assert.match(html, /<button data-f="shorts">Featured Shorts<\/button>/);
+  assert.match(html, /<div class="filters" role="group" aria-label="Filter the films">/);
+  assert.match(html, /<button class="on" aria-pressed="true" data-f="all">All<\/button>/);
+  assert.match(html, /<button aria-pressed="false" data-f="bible">Biblical &amp; worship<\/button>/);
+  assert.match(html, /<button aria-pressed="false" data-f="music">Music videos<\/button>/);
+  assert.match(html, /<button aria-pressed="false" data-f="shorts">Featured Shorts<\/button>/);
+  assert.match(html, /b\.setAttribute\('aria-pressed','true'\)/, 'the pressed state follows the chosen filter');
 });
 
 test('no pricing, Selar or booking links were changed on the homepage', function () {
